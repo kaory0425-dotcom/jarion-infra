@@ -1,0 +1,39 @@
+#cloud-config
+# 자리온 노드 첫 부팅 설정 (역할: ${role})
+hostname: ${hostname}
+manage_etc_hosts: true
+
+# 접속은 SSH 키로만 한다. 비밀번호 로그인은 끈다.
+ssh_pwauth: false
+ssh_authorized_keys:
+  - ${ssh_public_key}
+
+write_files:
+  - path: /usr/local/bin/jarion-unpack
+    permissions: '0755'
+    content: |
+      #!/usr/bin/env python3
+      """Terraform 이 올린 파일 묶음(bundle.json)을 /opt/jarion/stage 에 푼다."""
+      import base64
+      import json
+      import os
+
+      STAGE = "/opt/jarion/stage"
+      with open(os.path.join(STAGE, "bundle.json")) as fh:
+          bundle = json.load(fh)
+      for name, content in bundle.items():
+          if "/" in name or name.startswith("."):
+              raise SystemExit(f"잘못된 파일 이름: {name}")
+          with open(os.path.join(STAGE, name), "wb") as out:
+              out.write(base64.b64decode(content))
+      os.remove(os.path.join(STAGE, "bundle.json"))
+      print(f"{len(bundle)}개 파일을 풀었다")
+  - path: /etc/jarion/role
+    permissions: '0644'
+    content: |
+      ${role}
+
+runcmd:
+  - mkdir -p /opt/jarion/stage
+  - chown ubuntu:ubuntu /opt/jarion/stage
+  - chmod 0700 /opt/jarion/stage

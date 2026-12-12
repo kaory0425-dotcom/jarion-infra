@@ -1,0 +1,20 @@
+# 이 파일을 terraform.tfvars 로 복사한 뒤 값을 채운다 (.gitignore 대상, 제출·커밋 금지).
+#   cp terraform.tfvars.example terraform.tfvars
+
+# --- 필수: 이 3개만 채우면 된다 ---
+api_key     = "여기에_API_KEY"    # 콘솔 우측 상단 프로필 > 사용자 상세 > API 키 생성
+secret_key  = "여기에_SECRET_KEY"
+name_prefix = "여기에_학번"
+
+# --- 실험할 때 바꾸는 값 ---
+# perf_profile    = "baseline"   # 성능 개선 전 측정용. 기본값은 "tuned"
+# ha_profile      = "baseline"   # 가용성 개선 전 측정용(S1). 기본값은 "tuned"
+# db_primary      = "db02"       # DB 페일오버 뒤에 바꾼다. 기본값은 "db01"
+# egress_lockdown = true         # 보안 사고 격리용(S4). 기본값은 false
+
+# --- 필요할 때만 ---
+# ssh_public_key_path  = "~/.ssh/id_ed25519.pub"
+# ssh_private_key_path = "~/.ssh/id_ed25519"
+# admin_allowed_cidrs  = ["10.0.0.10/32"]  # 서버에서 보이는 VPN 게이트웨이 주소 (기본값 10.8.0.0/24 로는 접속이 안 됐다)
+# entry_mode           = "vr_lb"           # VIP 포트포워딩이 안 될 때의 대안
+# public_ip_address    = "x.x.x.x"         # 공용 IP 자동 조회가 실패할 때만

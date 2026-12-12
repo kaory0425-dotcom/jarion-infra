@@ -1,0 +1,24 @@
+[Unit]
+Description=JariOn reservation API (gunicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=jarion
+Group=jarion
+EnvironmentFile=/etc/jarion/app.env
+Environment=PROMETHEUS_MULTIPROC_DIR=/run/jarion-app/metrics
+RuntimeDirectory=jarion-app
+ExecStartPre=/usr/bin/mkdir -p /run/jarion-app/metrics
+ExecStart=/usr/bin/gunicorn -c /opt/jarion/app/gunicorn.conf.py --chdir /opt/jarion/app app:app
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=2
+# 최소 권한: 앱 계정은 시스템 파일을 고칠 수 없다
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

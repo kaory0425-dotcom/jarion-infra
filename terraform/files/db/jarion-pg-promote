@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# standby 를 primary 로 승격한다 (DB 페일오버). 걸린 시간을 출력한다.
+# 사용법: sudo jarion-pg-promote
+# 주의: 옛 primary 를 다시 켜기 전에 그 노드에서 반드시 jarion-pg-rejoin 을 실행한다(두 primary 방지).
+set -euo pipefail
+q() { sudo -u postgres psql -qAt -c "$1"; }
+
+if [ "$(q 'select pg_is_in_recovery()')" != "t" ]; then
+  echo "이 노드는 이미 primary 다."; exit 0
+fi
+PGVER=$(ls /etc/postgresql | sort -V | tail -1)
+T0=$(date +%s.%N)
+echo "$(date '+%H:%M:%S.%3N') 승격 시작"
+sudo -u postgres pg_ctlcluster "$PGVER" main promote
+until [ "$(q 'select pg_is_in_recovery()')" = "f" ]; do sleep 0.2; done
+T1=$(date +%s.%N)
+echo "$(date '+%H:%M:%S.%3N') 승격 완료 (쓰기 가능)"
+awk -v a="$T0" -v b="$T1" 'BEGIN { printf "승격 소요 시간: %.2f초\n", b - a }'
+echo "$(date '+%F %T') promoted" >> /var/log/jarion/pg-role.log

@@ -1,0 +1,13 @@
+[Unit]
+Description=JariOn egress audit logging rule
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/jarion/egress-audit.nft
+ExecStop=/usr/sbin/nft delete table inet jarion_audit
+
+[Install]
+WantedBy=multi-user.target

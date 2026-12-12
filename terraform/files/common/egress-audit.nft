@@ -1,0 +1,11 @@
+# 사설 대역이 아닌 곳으로 나가는 새 TCP 연결을 커널 로그에 남긴다.
+# 확인: sudo journalctl -k | grep JARION-EGRESS
+table inet jarion_audit
+delete table inet jarion_audit
+
+table inet jarion_audit {
+  chain output {
+    type filter hook output priority 0; policy accept;
+    ct state new meta l4proto tcp ip daddr != { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.0/8 } limit rate 60/minute log prefix "JARION-EGRESS " level info
+  }
+}

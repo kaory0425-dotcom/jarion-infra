@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# DB 페일오버 뒤 데이터 손실(RPO)을 확인한다.
+# 탐침(probe.py --write)이 "성공(201)"으로 응답받은 예약 번호가 지금 primary 에 모두 있는지 센다.
+# 사용법: sudo jarion-rpo-check /opt/jarion/tests/results/db-failover.csv
+set -euo pipefail
+CSV=${1:?탐침 CSV 파일을 지정한다}
+# shellcheck disable=SC1091
+. /etc/jarion/secrets.env
+# shellcheck disable=SC1091
+. /etc/jarion/node.env
+
+IDS=$(awk -F, 'NR > 1 && $3 == 201 && $6 != "" { printf "%s%s", sep, $6; sep = "," }' "$CSV")
+ACKED=$(awk -F, 'NR > 1 && $3 == 201 && $6 != "" { n++ } END { print n + 0 }' "$CSV")
+[ "$ACKED" -gt 0 ] || { echo "성공(201) 응답이 없다."; exit 1; }
+
+LIVE="host=${DB_IPS// /,} port=5432 dbname=jarion user=jarion target_session_attrs=read-write connect_timeout=3"
+FOUND=$(PGPASSWORD="$DB_APP_PASSWORD" psql -d "$LIVE" -qAt -c "select count(*) from reservations where id in (${IDS})")
+echo "성공 응답을 받은 예약 : ${ACKED}건"
+echo "DB에 남아 있는 예약   : ${FOUND}건"
+echo "유실                  : $((ACKED - FOUND))건"

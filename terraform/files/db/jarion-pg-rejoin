@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# 이 노드의 데이터를 지우고 지정한 primary 를 복제해 standby 로 다시 붙인다.
+# 사용법: sudo jarion-pg-rejoin <primary IP> [--yes]
+set -euo pipefail
+PRIMARY=${1:?primary IP를 지정한다}
+CONFIRM=${2:-}
+
+# shellcheck disable=SC1091
+. /etc/jarion/secrets.env
+# shellcheck disable=SC1091
+. /etc/jarion/node.env
+PGVER=$(ls /etc/postgresql | sort -V | tail -1)
+PGDATA=/var/lib/postgresql/${PGVER}/main
+
+if [ "$CONFIRM" != "--yes" ]; then
+  read -r -p "이 노드(${NODE_NAME})의 DB 데이터를 지우고 ${PRIMARY} 를 복제한다. 계속하려면 yes: " ans
+  [ "$ans" = "yes" ] || { echo "취소"; exit 1; }
+fi
+
+T0=$(date +%s)
+systemctl stop postgresql
+rm -rf "${PGDATA:?}"
+install -d -m 0700 -o postgres -g postgres "$PGDATA"
+sudo -u postgres env PGPASSWORD="$DB_REPL_PASSWORD" pg_basebackup \
+  -d "host=${PRIMARY} port=5432 user=replicator" -D "$PGDATA" -X stream -R -c fast
+# -R 이 만든 접속 정보에 비밀번호를 넣는다 (파일은 postgres 계정만 읽을 수 있다)
+echo "primary_conninfo = 'host=${PRIMARY} port=5432 user=replicator password=${DB_REPL_PASSWORD} application_name=${NODE_NAME}'" \
+  | sudo -u postgres tee -a "$PGDATA/postgresql.auto.conf" >/dev/null
+systemctl start postgresql
+for _ in $(seq 1 30); do sudo -u postgres pg_isready -q && break; sleep 1; done
+echo "standby 재구성 완료: $(( $(date +%s) - T0 ))초"
+echo "$(date '+%F %T') rejoined as standby of ${PRIMARY}" >> /var/log/jarion/pg-role.log

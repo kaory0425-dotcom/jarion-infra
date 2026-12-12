@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# 논리 백업. 지금 쓰기 가능한 DB(primary)를 찾아 pg_dump 로 받아 둔다.
+# 사용법: sudo jarion-backup
+set -euo pipefail
+# shellcheck disable=SC1091
+. /etc/jarion/secrets.env
+# shellcheck disable=SC1091
+. /etc/jarion/node.env
+
+DIR=/var/backups/jarion
+KEEP=96   # 15분 간격이면 24시간치
+TS=$(date '+%Y%m%d-%H%M%S')
+OUT="$DIR/jarion-$TS.dump"
+T0=$(date +%s.%N)
+
+PGPASSWORD="$DB_APP_PASSWORD" pg_dump -Fc \
+  -d "host=${DB_IPS// /,} port=5432 dbname=jarion user=jarion target_session_attrs=read-write connect_timeout=3" \
+  -f "$OUT.tmp"
+mv "$OUT.tmp" "$OUT"
+sha256sum "$OUT" > "$OUT.sha256"
+chmod 0600 "$OUT" "$OUT.sha256"
+
+# 오래된 백업 정리
+ls -1t "$DIR"/jarion-*.dump 2>/dev/null | tail -n +$((KEEP + 1)) | while read -r old; do
+  rm -f "$old" "$old.sha256"
+done
+
+SIZE=$(stat -c %s "$OUT")
+ELAPSED=$(awk -v a="$T0" -v b="$(date +%s.%N)" 'BEGIN { printf "%.2f", b - a }')
+echo "$(date '+%F %T') 백업 완료 $OUT (${SIZE}바이트, ${ELAPSED}초)"

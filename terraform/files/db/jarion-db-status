@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# 이 노드의 PostgreSQL 역할과 복제 상태를 보여 준다.
+# 사용법: sudo jarion-db-status
+set -euo pipefail
+q() { sudo -u postgres psql -qAt -c "$1"; }
+
+if [ "$(q 'select pg_is_in_recovery()')" = "t" ]; then
+  echo "역할            : standby (읽기 전용)"
+  echo "수신 상태       : $(q "select coalesce((select status from pg_stat_wal_receiver), '끊김')")"
+  echo "마지막 재생 시각: $(q 'select pg_last_xact_replay_timestamp()')"
+  echo "복제 지연(초)   : $(q "select case when pg_last_wal_receive_lsn() = pg_last_wal_replay_lsn() then 0 else round(extract(epoch from now() - pg_last_xact_replay_timestamp())::numeric, 3) end")"
+else
+  echo "역할            : primary (읽기·쓰기)"
+  echo "연결된 standby  :"
+  q "select '  ' || application_name || ' ' || host(client_addr) || ' state=' || state || ' 지연바이트=' || coalesce(pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn), 0) || ' replay_lag=' || coalesce(replay_lag::text, '0') from pg_stat_replication" || true
+  [ -n "$(q 'select 1 from pg_stat_replication limit 1')" ] || echo "  (없음)"
+fi
+echo "행사별 좌석     :"
+sudo -u postgres psql -qAt -d jarion -c "select '  행사 ' || e.id || ': 정원 ' || e.capacity || ', 남은 좌석 ' || e.remaining || ', 예약 ' || (select count(*) from reservations r where r.event_id = e.id) from events e order by e.id" 2>/dev/null || echo "  (jarion DB 없음)"

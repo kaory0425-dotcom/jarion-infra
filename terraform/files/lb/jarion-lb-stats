@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Nginx 접근 로그에서 캐시 적중률과 상태 코드 분포를 계산한다.
+# 사용법: sudo jarion-lb-stats [최근 N분, 기본 10]
+set -euo pipefail
+MIN=${1:-10}
+LOG=/var/log/nginx/jarion_access.log
+SINCE=$(date -d "-${MIN} min" '+%Y-%m-%dT%H:%M:%S')
+awk -v since="$SINCE" -v min="$MIN" '
+  substr($1, 1, 19) >= since {
+    total++
+    status[$6]++                      # 로그 형식: 시각 주소 "메서드 경로 프로토콜" 상태 ...
+    split($NF, c, "=")                # 마지막 필드: cache=HIT
+    if (c[2] != "-" && c[2] != "") cache[c[2]]++
+  }
+  END {
+    printf "최근 %s분, 요청 %d건\n", min, total
+    print "[상태 코드]"
+    for (s in status) printf "  %s: %d\n", s, status[s]
+    hit = cache["HIT"] + cache["STALE"] + cache["UPDATING"]
+    all = 0
+    print "[캐시]"
+    for (k in cache) { if (cache[k] > 0) printf "  %s: %d\n", k, cache[k]; all += cache[k] }
+    if (all > 0) printf "캐시 적중률: %.1f%% (HIT+STALE+UPDATING / 캐시 대상 %d건)\n", 100 * hit / all, all
+    else print "캐시 대상 요청 없음"
+  }' "$LOG"

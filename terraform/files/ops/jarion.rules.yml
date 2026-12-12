@@ -1,0 +1,53 @@
+# 자리온 SLI 기록 규칙과 경보 규칙
+groups:
+  - name: jarion-sli
+    rules:
+      # 가용성 SLI: 5xx 가 아닌 응답의 비율 (최근 1분)
+      - record: jarion:availability:ratio_1m
+        expr: >
+          sum(rate(jarion_http_requests_total{status!~"5.."}[1m]))
+          / sum(rate(jarion_http_requests_total[1m]))
+      # 지연 SLI: 조회·예약 API p95 (최근 1분)
+      - record: jarion:latency_p95_seconds:1m
+        expr: >
+          histogram_quantile(0.95,
+            sum by (le) (rate(jarion_http_request_seconds_bucket{endpoint=~"/api/.*"}[1m])))
+      - record: jarion:rps:1m
+        expr: sum(rate(jarion_http_requests_total[1m]))
+      - record: jarion:app_cache_hit:ratio_1m
+        expr: >
+          sum(rate(jarion_cache_total{result="hit"}[1m]))
+          / sum(rate(jarion_cache_total{result=~"hit|miss"}[1m]))
+
+  - name: jarion-alerts
+    rules:
+      - alert: NodeDown
+        expr: up{job="node"} == 0
+        for: 15s
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.node }} 노드가 응답하지 않는다"
+      - alert: AppDown
+        expr: up{job="app"} == 0
+        for: 15s
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.node }} 의 앱이 응답하지 않는다"
+      - alert: HighErrorRate
+        expr: jarion:availability:ratio_1m < 0.999
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "가용성 SLO(99.9%) 위반: 최근 1분 성공률 {{ $value | humanizePercentage }}"
+      - alert: HighLatency
+        expr: jarion:latency_p95_seconds:1m > 0.3
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "지연 SLO 위반: p95 {{ $value | humanizeDuration }}"
+      - alert: HighCpu
+        expr: 1 - avg by (node) (rate(node_cpu_seconds_total{mode="idle"}[1m])) > 0.9
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.node }} CPU 사용률 90% 초과"

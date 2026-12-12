@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# 복구 리허설. 가장 최근 백업을 "빈 새 서버"(임시 PostgreSQL 클러스터)에 복구하고
+# 행 수를 운영 DB와 비교한 뒤 임시 클러스터를 지운다. 걸린 시간(RTO 근거)을 출력한다.
+# 사용법: sudo jarion-restore-drill
+set -euo pipefail
+# shellcheck disable=SC1091
+. /etc/jarion/secrets.env
+# shellcheck disable=SC1091
+. /etc/jarion/node.env
+
+DIR=/var/backups/jarion
+PGVER=$(ls /etc/postgresql | sort -V | tail -1)
+PORT=5440
+LATEST=$(ls -1t "$DIR"/jarion-*.dump 2>/dev/null | head -1 || true)
+[ -n "$LATEST" ] || { echo "백업 파일이 없다. 먼저 sudo jarion-backup 을 실행한다." >&2; exit 1; }
+
+echo "복구할 백업   : $LATEST"
+AGE=$(( $(date +%s) - $(stat -c %Y "$LATEST") ))
+echo "백업 나이     : ${AGE}초 (이만큼의 데이터가 백업 기준 RPO)"
+sha256sum -c "$LATEST.sha256" >/dev/null && echo "체크섬        : 일치"
+
+cleanup() { pg_dropcluster --stop "$PGVER" drill >/dev/null 2>&1 || true; }
+trap cleanup EXIT
+cleanup
+
+T0=$(date +%s.%N)
+echo "$(date '+%H:%M:%S') 복구 시작"
+pg_createcluster "$PGVER" drill -p "$PORT" --start >/dev/null
+sudo -u postgres psql -p "$PORT" -q -c "CREATE ROLE jarion LOGIN" -c "CREATE DATABASE jarion OWNER jarion"
+# 백업 파일은 root 만 읽을 수 있으므로 표준 입력으로 넘긴다 (리다이렉트는 root 권한으로 열린다)
+# shellcheck disable=SC2024
+sudo -u postgres pg_restore -p "$PORT" -d jarion --no-owner --role=jarion < "$LATEST"
+T1=$(date +%s.%N)
+echo "$(date '+%H:%M:%S') 복구 완료"
+
+R_EVENTS=$(sudo -u postgres psql -p "$PORT" -d jarion -qAt -c "select count(*) from events")
+R_RESV=$(sudo -u postgres psql -p "$PORT" -d jarion -qAt -c "select count(*) from reservations")
+LIVE="host=${DB_IPS// /,} port=5432 dbname=jarion user=jarion target_session_attrs=read-write connect_timeout=3"
+L_EVENTS=$(PGPASSWORD="$DB_APP_PASSWORD" psql -d "$LIVE" -qAt -c "select count(*) from events" || echo "?")
+L_RESV=$(PGPASSWORD="$DB_APP_PASSWORD" psql -d "$LIVE" -qAt -c "select count(*) from reservations" || echo "?")
+
+echo "--- 복구 리허설 결과 ---"
+echo "events 행 수       : 복구본 ${R_EVENTS} / 운영 ${L_EVENTS}"
+echo "reservations 행 수 : 복구본 ${R_RESV} / 운영 ${L_RESV} (차이 = 백업 이후 들어온 예약)"
+awk -v a="$T0" -v b="$T1" 'BEGIN { printf "복구 소요 시간     : %.2f초 (새 서버 준비 + 복원)\n", b - a }'
