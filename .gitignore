@@ -1,0 +1,24 @@
+# Terraform 상태와 실제 값 (제출·커밋 금지)
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.auto.tfvars
+*.tfplan
+tfplan
+plan.json
+crash.log
+
+# 시크릿
+.env
+*.pem
+id_rsa*
+id_ed25519*
+kubeconfig
+
+# 기타
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+tests/results/
