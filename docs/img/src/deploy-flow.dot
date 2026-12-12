@@ -1,0 +1,8 @@
+digraph G { graph [fontname="Noto Sans CJK KR", fontsize=12, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.55]; node [fontname="Noto Sans CJK KR", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#5B6770", penwidth=1.1, margin="0.18,0.10"]; edge [fontname="Noto Sans CJK KR", fontsize=10, color="#5B6770", arrowsize=0.7]; rankdir=LR;
+  dev [label="코드 수정\n(본인 PC)", fillcolor="#E8F0FE", color="#3B6FB6"]; push [label="git push"];
+  subgraph cluster_ci { label="GitHub Actions (자동)"; style="rounded"; color="#9AA5B1";
+    fmt [label="terraform fmt\nvalidate"]; lint [label="tflint\nCheckov"]; pol [label="Conftest\n정책 시험"]; sec [label="gitleaks\n시크릿 검사"]; }
+  plan [label="terraform plan\n(VPN 연결, 본인 PC)"]; polplan [label="conftest test plan.json\n(plan 정책 검사)"]; review [label="사람이 plan 확인", shape=diamond, style="filled", fillcolor="#FDF3E1", color="#B7791F"];
+  apply [label="terraform apply"]; cs [label="CloudStack API\n네트워크 · VM · 방화벽"]; cfg [label="SSH 로 설정 배포\nDB → 앱 → LB 순서"]; smoke [label="스모크 테스트\n(k6 smoke)"];
+  dev -> push -> fmt -> lint -> pol -> sec; sec -> plan [label="통과"]; plan -> polplan -> review; review -> apply [label="승인"]; apply -> cs -> cfg -> smoke;
+}

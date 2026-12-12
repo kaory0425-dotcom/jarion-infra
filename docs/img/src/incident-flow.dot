@@ -1,0 +1,6 @@
+digraph G { graph [fontname="Noto Sans CJK KR", fontsize=12, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.55]; node [fontname="Noto Sans CJK KR", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#5B6770", penwidth=1.1, margin="0.18,0.10"]; edge [fontname="Noto Sans CJK KR", fontsize=10, color="#5B6770", arrowsize=0.7]; rankdir=LR;
+  detect [label="① 탐지\nPrometheus 경보 · 탐침 · 로그", fillcolor="#FDECEC", color="#B4483A"]; triage [label="② 판단\n영향 범위 · 원인 추정"];
+  contain [label="③ 긴급 조치\n(서비스 복구 / 격리)"]; fix [label="④ 설계 변경\nTerraform 변수·코드 수정"];
+  verify [label="⑤ 검증\n같은 장애를 다시 주입"]; pm [label="⑥ 포스트모템\n근본 원인 · 재발 방지", fillcolor="#E8F5E9", color="#3D7A4A"];
+  detect -> triage -> contain -> fix -> verify -> pm; verify -> fix [label="목표 미달", style=dashed, constraint=false];
+}

@@ -1,0 +1,7 @@
+# 서버에서는 Ubuntu 24.04 apt 패키지를 쓴다 (python3-flask, gunicorn, python3-psycopg2,
+# python3-redis, python3-prometheus-client). 아래는 로컬 개발용이다.
+flask>=3.0
+gunicorn>=21
+psycopg2-binary>=2.9
+redis>=4.6
+prometheus-client>=0.19

@@ -1,0 +1,10 @@
+digraph G { graph [fontname="Noto Sans CJK KR", fontsize=12, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.55]; node [fontname="Noto Sans CJK KR", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#5B6770", penwidth=1.1, margin="0.18,0.10"]; edge [fontname="Noto Sans CJK KR", fontsize=10, color="#5B6770", arrowsize=0.7]; rankdir=LR;
+  c [label="사용자", fillcolor="#E8F0FE", color="#3B6FB6"]; vr [label="가상 라우터\n방화벽 통과"]; ng [label="Nginx (VIP 보유 LB)"];
+  cache [label="마이크로 캐시\n(1초)", shape=cylinder, fillcolor="#FFFFFF"]; q [label="예약 대기열\n(초당 100건, 줄 200)"];
+  app [label="Flask API\n(app01 / app02)"]; redis [label="Redis 캐시\n(2초)", shape=cylinder, fillcolor="#FFFFFF"]; pg [label="PostgreSQL primary", shape=cylinder, fillcolor="#FFFFFF"];
+  c -> vr -> ng;
+  ng -> cache [label="① 조회 GET"]; cache -> c [label="적중: 바로 응답", style=dashed, constraint=false];
+  cache -> app [label="미적중"]; app -> redis [label="② 캐시 조회"]; redis -> app [label="적중", style=dashed]; app -> pg [label="③ 미적중 시 SELECT"];
+  ng -> q [label="④ 예약 POST", color="#B7791F", fontcolor="#B7791F"]; q -> app [label="순서대로 통과", color="#B7791F", fontcolor="#B7791F"]; q -> c [label="줄 초과: 429", style=dashed, color="#B7791F", fontcolor="#B7791F", constraint=false];
+  app -> pg [label="⑤ 한 트랜잭션:\n중복 확인 + 좌석 차감", color="#B7791F", fontcolor="#B7791F"];
+}

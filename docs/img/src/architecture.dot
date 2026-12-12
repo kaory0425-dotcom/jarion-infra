@@ -1,0 +1,24 @@
+digraph G { graph [fontname="Noto Sans CJK KR", fontsize=12, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.55]; node [fontname="Noto Sans CJK KR", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#5B6770", penwidth=1.1, margin="0.18,0.10"]; edge [fontname="Noto Sans CJK KR", fontsize=10, color="#5B6770", arrowsize=0.7]; rankdir=TB; newrank=true;
+  user [label="사용자 (재학생)", fillcolor="#E8F0FE", color="#3B6FB6"];
+  admin [label="운영자 PC\n(VPN 10.8.0.0/24)", fillcolor="#FDF3E1", color="#B7791F"];
+  subgraph cluster_cloud { label="DKU Solid Cloud (CloudStack) · Zone DKU"; labeljust=l; style="rounded"; color="#9AA5B1"; fontcolor="#3E4C59";
+    vr [label="가상 라우터 (공용 IP)\n방화벽 · 포트포워딩 · Egress 규칙", fillcolor="#EEF2F6"];
+    subgraph cluster_net { label="격리 네트워크 192.168.50.0/24 (Terraform 생성)"; labeljust=l; style="rounded,dashed"; color="#9AA5B1";
+      vip [label="VIP .10\n(Keepalived VRRP)", shape=ellipse, fillcolor="#FFFFFF", color="#3B6FB6"];
+      subgraph cluster_lb { label="부하 분산 계층"; style="rounded"; color="#C5CDD5";
+        lb1 [label="lb01 .11\nNginx (LB·캐시·대기열)\nKeepalived"]; lb2 [label="lb02 .12\nNginx (LB·캐시·대기열)\nKeepalived"]; }
+      subgraph cluster_app { label="애플리케이션 계층"; style="rounded"; color="#C5CDD5";
+        app1 [label="app01 .21\nGunicorn + Flask API"]; app2 [label="app02 .22\nGunicorn + Flask API"]; }
+      subgraph cluster_db { label="데이터 계층"; style="rounded"; color="#C5CDD5";
+        db1 [label="db01 .31\nPostgreSQL primary\nRedis (캐시)"]; db2 [label="db02 .32\nPostgreSQL standby\nPrometheus · 백업 · k6"]; }
+    }
+  }
+  user -> vr [label="HTTP 80"]; admin -> vr [label="SSH 22xx\n(VPN 대역만 허용)", style=dashed, color="#B7791F", fontcolor="#B7791F"];
+  vr -> vip [label="80 → VIP"]; vip -> lb1; vip -> lb2 [style=dotted, label="대기"];
+  lb1 -> app1; lb1 -> app2; lb2 -> app1 [color="#B0B8C1"]; lb2 -> app2 [color="#B0B8C1"];
+  lb1 -> lb2 [dir=both, label="VRRP", style=dashed, constraint=false];
+  app1 -> db1 [label="SQL 5432\n캐시 6379"]; app2 -> db1;
+  app1 -> db2 [style=dotted, color="#B0B8C1"]; app2 -> db2 [style=dotted, color="#B0B8C1", label="승격 시"];
+  db1 -> db2 [label="스트리밍 복제", style=dashed, constraint=false];
+  vr -> db2 [label="SSH 터널로\nPrometheus 화면", style=dashed, color="#B7791F", fontcolor="#B7791F", constraint=false];
+}
