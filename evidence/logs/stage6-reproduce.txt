@@ -1,0 +1,98 @@
+﻿[2026-12-12 20:25:05] === stage 6 start ===
+[2026-12-12 20:25:11] result files copied: 46
+[2026-12-12 20:25:11] terraform destroy
+              - PROXY_NEXT_UPSTREAM       = "error timeout http_502 http_503 http_504"
+              - PROXY_NEXT_UPSTREAM       = "error timeout http_502 http_503 http_504"
+Destroy complete! Resources: 21 destroyed.
+[2026-12-12 20:25:49] destroy took 38 seconds
+[2026-12-12 20:25:49] terraform plan (reproduce-from-scratch): db_primary=db01 egress_lockdown=false ha_profile=tuned perf_profile=tuned 
+  # data.cloudstack_ipaddress.public will be read during apply
+  # cloudstack_egress_firewall.main will be created
+  # cloudstack_firewall.main will be created
+  # cloudstack_instance.node["app01"] will be created
+  # cloudstack_instance.node["app02"] will be created
+  # cloudstack_instance.node["db01"] will be created
+  # cloudstack_instance.node["db02"] will be created
+  # cloudstack_instance.node["lb01"] will be created
+  # cloudstack_instance.node["lb02"] will be created
+  # cloudstack_network.main will be created
+  # cloudstack_port_forward.main will be created
+  # cloudstack_secondary_ipaddress.vip[0] will be created
+  # random_password.db_app will be created
+  # random_password.db_repl will be created
+  # random_password.redis will be created
+  # random_password.vrrp will be created
+  # module.config_app["app01"].terraform_data.this will be created
+  # module.config_app["app02"].terraform_data.this will be created
+  # module.config_db_primary.terraform_data.this will be created
+  # module.config_db_standby.terraform_data.this will be created
+  # module.config_lb["lb01"].terraform_data.this will be created
+              + PROXY_NEXT_UPSTREAM       = "error timeout http_502 http_503 http_504"
+  # module.config_lb["lb02"].terraform_data.this will be created
+              + PROXY_NEXT_UPSTREAM       = "error timeout http_502 http_503 http_504"
+Plan: 21 to add, 0 to change, 0 to destroy.
+[2026-12-12 20:25:50] terraform apply (reproduce-from-scratch)
+Error: 1 error occurred:
+	* Undefined error: {"errorcode":530,"errortext":"Failed to create firewall rule"}
+[2026-12-12 20:27:11] ERROR: apply failed. Stop here and send evidence\logs\apply-reproduce-from-scratch.txt
+[2026-12-12 20:28:58] === stage 6 second attempt start (after fixing the egress rule ordering) ===
+[2026-12-12 20:28:58] terraform destroy
+Destroy complete! Resources: 15 destroyed.
+[2026-12-12 20:29:45] destroy took 47 seconds
+[2026-12-12 20:29:45] terraform plan (reproduce-from-scratch-2): db_primary=db01 egress_lockdown=false ha_profile=tuned perf_profile=tuned 
+  # data.cloudstack_ipaddress.public will be read during apply
+  # cloudstack_egress_firewall.main will be created
+  # cloudstack_firewall.main will be created
+  # cloudstack_instance.node["app01"] will be created
+  # cloudstack_instance.node["app02"] will be created
+  # cloudstack_instance.node["db01"] will be created
+  # cloudstack_instance.node["db02"] will be created
+  # cloudstack_instance.node["lb01"] will be created
+  # cloudstack_instance.node["lb02"] will be created
+  # cloudstack_network.main will be created
+  # cloudstack_port_forward.main will be created
+  # cloudstack_secondary_ipaddress.vip[0] will be created
+  # random_password.db_app will be created
+  # random_password.db_repl will be created
+  # random_password.redis will be created
+  # random_password.vrrp will be created
+  # module.config_app["app01"].terraform_data.this will be created
+  # module.config_app["app02"].terraform_data.this will be created
+  # module.config_db_primary.terraform_data.this will be created
+  # module.config_db_standby.terraform_data.this will be created
+  # module.config_lb["lb01"].terraform_data.this will be created
+              + PROXY_NEXT_UPSTREAM       = "error timeout http_502 http_503 http_504"
+  # module.config_lb["lb02"].terraform_data.this will be created
+              + PROXY_NEXT_UPSTREAM       = "error timeout http_502 http_503 http_504"
+Plan: 21 to add, 0 to change, 0 to destroy.
+[2026-12-12 20:29:46] terraform apply (reproduce-from-scratch-2)
+Apply complete! Resources: 21 added, 0 changed, 0 destroyed.
+[2026-12-12 20:35:09] apply took 324 seconds
+[2026-12-12 20:35:10] public ip after re-apply: <PUBLIC_IP>
+[2026-12-12 20:35:10] wait 20s (settle)
+[2026-12-12 20:35:30] db02> cd /opt/jarion/tests && ./run.sh smoke after-reapply 2>&1 | grep -E 'checks'
+Warning: Permanently added '[<PUBLIC_IP>]:2222' (ED25519) to the list of known hosts.
+   ✓ checks.........................: 100.00% 7 out of 7
+[2026-12-12 20:35:32] db02> sudo jarion-db-status
+역할            : standby (읽기 전용)
+수신 상태       : streaming
+마지막 재생 시각: 2026-12-12 11:35:33.641946+00
+복제 지연(초)   : 0
+행사별 좌석     :
+  행사 1: 정원 500, 남은 좌석 500, 예약 0
+  행사 2: 정원 200, 남은 좌석 200, 예약 0
+  행사 3: 정원 1000, 남은 좌석 999, 예약 1
+[2026-12-12 20:35:32] lb01> sudo ufw status | head -n 12
+Warning: Permanently added '[<PUBLIC_IP>]:2201' (ED25519) to the list of known hosts.
+Status: active
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW       Anywhere                  
+9100/tcp                   ALLOW       192.168.50.32             
+80/tcp                     ALLOW       Anywhere                  
+Anywhere                   ALLOW       192.168.50.12             
+22/tcp (v6)                ALLOW       Anywhere (v6)             
+80/tcp (v6)                ALLOW       Anywhere (v6)             
+
+[2026-12-12 20:35:33] === stage 6 done. Log: C:\Users\hesti\OneDrive\바탕 화면\학번_이름_최종과제\evidence\logs\stage6-reproduce.txt ===

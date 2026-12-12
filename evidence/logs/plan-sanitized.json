@@ -1,0 +1,303 @@
+{
+    "resource_changes":  [
+                             {
+                                 "mode":  "managed",
+                                 "change":  {
+                                                "actions":  [
+                                                                "update"
+                                                            ],
+                                                "after":  {
+                                                              "id":  "f3f7ea6a-4c56-4770-9838-4c89b68efdf7",
+                                                              "managed":  false,
+                                                              "network_id":  "f3f7ea6a-4c56-4770-9838-4c89b68efdf7",
+                                                              "parallelism":  2,
+                                                              "rule":  [
+                                                                           {
+                                                                               "cidr_list":  [
+                                                                                                 "192.168.50.0/24"
+                                                                                             ],
+                                                                               "icmp_code":  0,
+                                                                               "icmp_type":  0,
+                                                                               "ports":  [
+                                                                                             "123",
+                                                                                             "53"
+                                                                                         ],
+                                                                               "protocol":  "udp",
+                                                                               "uuids":  {
+                                                                                             "123":  "93e19398-b3be-4c48-9983-dde87409b66b",
+                                                                                             "53":  "9d3adb9b-91e6-43fb-b902-4c2c78790177"
+                                                                                         }
+                                                                           },
+                                                                           {
+                                                                               "cidr_list":  [
+                                                                                                 "192.168.50.0/24"
+                                                                                             ],
+                                                                               "ports":  [
+                                                                                             "443",
+                                                                                             "80"
+                                                                                         ],
+                                                                               "protocol":  "tcp"
+                                                                           }
+                                                                       ]
+                                                          }
+                                            },
+                                 "type":  "cloudstack_egress_firewall",
+                                 "address":  "cloudstack_egress_firewall.main"
+                             },
+                             {
+                                 "mode":  "managed",
+                                 "change":  {
+                                                "actions":  [
+                                                                "no-op"
+                                                            ],
+                                                "after":  {
+                                                              "id":  "15bdd11e-a796-4e95-948d-2a526e511428",
+                                                              "ip_address_id":  "15bdd11e-a796-4e95-948d-2a526e511428",
+                                                              "managed":  false,
+                                                              "parallelism":  2,
+                                                              "rule":  [
+                                                                           {
+                                                                               "cidr_list":  [
+                                                                                                 "0.0.0.0/0"
+                                                                                             ],
+                                                                               "icmp_code":  0,
+                                                                               "icmp_type":  0,
+                                                                               "ports":  [
+                                                                                             "80"
+                                                                                         ],
+                                                                               "protocol":  "tcp",
+                                                                               "uuids":  {
+                                                                                             "80":  "8a13cd79-8cd2-466c-b2a4-0ed38624efe2"
+                                                                                         }
+                                                                           },
+                                                                           {
+                                                                               "cidr_list":  [
+                                                                                                 "10.0.0.10/32"
+                                                                                             ],
+                                                                               "icmp_code":  0,
+                                                                               "icmp_type":  0,
+                                                                               "ports":  [
+                                                                                             "2201",
+                                                                                             "2202",
+                                                                                             "2211",
+                                                                                             "2212",
+                                                                                             "2221",
+                                                                                             "2222"
+                                                                                         ],
+                                                                               "protocol":  "tcp",
+                                                                               "uuids":  {
+                                                                                             "2201":  "6192a828-d870-4be4-b925-d7adfa0f4749",
+                                                                                             "2202":  "b2ea3443-3b41-4dc6-ac6a-df21e6821807",
+                                                                                             "2211":  "a988c461-9bc6-49f9-879a-fade72fdad6a",
+                                                                                             "2212":  "cbdc5838-9731-49b5-ae9b-c2234bb8383d",
+                                                                                             "2221":  "c1312b16-1772-47ad-b0f1-1b834aa841e4",
+                                                                                             "2222":  "a8cb79c4-690c-46f9-9f2d-db7619f27d5c"
+                                                                                         }
+                                                                           }
+                                                                       ]
+                                                          }
+                                            },
+                                 "type":  "cloudstack_firewall",
+                                 "address":  "cloudstack_firewall.main"
+                             },
+                             {
+                                 "mode":  "managed",
+                                 "change":  {
+                                                "actions":  [
+                                                                "no-op"
+                                                            ],
+                                                "after":  {
+                                                              "tags":  {
+                                                                           "owner":  "32210577",
+                                                                           "project":  "jarion",
+                                                                           "role":  "app"
+                                                                       },
+                                                              "name":  "app01-32210577",
+                                                              "ip_address":  "192.168.50.21"
+                                                          }
+                                            },
+                                 "type":  "cloudstack_instance",
+                                 "address":  "cloudstack_instance.node[\"app01\"]"
+                             },
+                             {
+                                 "mode":  "managed",
+                                 "change":  {
+                                                "actions":  [
+                                                                "no-op"
+                                                            ],
+                                                "after":  {
+                                                              "tags":  {
+                                                                           "owner":  "32210577",
+                                                                           "project":  "jarion",
+                                                                           "role":  "app"
+                                                                       },
+                                                              "name":  "app02-32210577",
+                                                              "ip_address":  "192.168.50.22"
+                                                          }
+                                            },
+                                 "type":  "cloudstack_instance",
+                                 "address":  "cloudstack_instance.node[\"app02\"]"
+                             },
+                             {
+                                 "mode":  "managed",
+                                 "change":  {
+                                                "actions":  [
+                                                                "no-op"
+                                                            ],
+                                                "after":  {
+                                                              "tags":  {
+                                                                           "owner":  "32210577",
+                                                                           "project":  "jarion",
+                                                                           "role":  "db"
+                                                                       },
+                                                              "name":  "db01-32210577",
+                                                              "ip_address":  "192.168.50.31"
+                                                          }
+                                            },
+                                 "type":  "cloudstack_instance",
+                                 "address":  "cloudstack_instance.node[\"db01\"]"
+                             },
+                             {
+                                 "mode":  "managed",
+                                 "change":  {
+                                                "actions":  [
+                                                                "no-op"
+                                                            ],
+                                                "after":  {
+                                                              "tags":  {
+                                                                           "owner":  "32210577",
+                                                                           "project":  "jarion",
+                                                                           "role":  "db"
+                                                                       },
+                                                              "name":  "db02-32210577",
+                                                              "ip_address":  "192.168.50.32"
+                                                          }
+                                            },
+                                 "type":  "cloudstack_instance",
+                                 "address":  "cloudstack_instance.node[\"db02\"]"
+                             },
+                             {
+                                 "mode":  "managed",
+                                 "change":  {
+                                                "actions":  [
+                                                                "no-op"
+                                                            ],
+                                                "after":  {
+                                                              "tags":  {
+                                                                           "owner":  "32210577",
+                                                                           "project":  "jarion",
+                                                                           "role":  "lb"
+                                                                       },
+                                                              "name":  "lb01-32210577",
+                                                              "ip_address":  "192.168.50.11"
+                                                          }
+                                            },
+                                 "type":  "cloudstack_instance",
+                                 "address":  "cloudstack_instance.node[\"lb01\"]"
+                             },
+                             {
+                                 "mode":  "managed",
+                                 "change":  {
+                                                "actions":  [
+                                                                "no-op"
+                                                            ],
+                                                "after":  {
+                                                              "tags":  {
+                                                                           "owner":  "32210577",
+                                                                           "project":  "jarion",
+                                                                           "role":  "lb"
+                                                                       },
+                                                              "name":  "lb02-32210577",
+                                                              "ip_address":  "192.168.50.12"
+                                                          }
+                                            },
+                                 "type":  "cloudstack_instance",
+                                 "address":  "cloudstack_instance.node[\"lb02\"]"
+                             },
+                             {
+                                 "mode":  "managed",
+                                 "change":  {
+                                                "actions":  [
+                                                                "no-op"
+                                                            ],
+                                                "after":  {
+                                                              "forward":  [
+                                                                              {
+                                                                                  "private_port":  22,
+                                                                                  "protocol":  "tcp",
+                                                                                  "public_port":  2201,
+                                                                                  "uuid":  "a9d0c567-e935-4a91-b255-a40b07ab3040",
+                                                                                  "virtual_machine_id":  "e9bd247d-a45b-4196-baba-63c0cb212834",
+                                                                                  "vm_guest_ip":  ""
+                                                                              },
+                                                                              {
+                                                                                  "private_port":  22,
+                                                                                  "protocol":  "tcp",
+                                                                                  "public_port":  2202,
+                                                                                  "uuid":  "1ecf2f6c-16a3-4b53-acfd-288247cb4b45",
+                                                                                  "virtual_machine_id":  "96e13621-1a44-47df-8e59-205cc9eec29f",
+                                                                                  "vm_guest_ip":  ""
+                                                                              },
+                                                                              {
+                                                                                  "private_port":  22,
+                                                                                  "protocol":  "tcp",
+                                                                                  "public_port":  2211,
+                                                                                  "uuid":  "76c4daea-cfb5-4294-b0c7-05a329f82cd2",
+                                                                                  "virtual_machine_id":  "1b2f9073-00cd-4f06-b33d-f583350a7e3d",
+                                                                                  "vm_guest_ip":  ""
+                                                                              },
+                                                                              {
+                                                                                  "private_port":  22,
+                                                                                  "protocol":  "tcp",
+                                                                                  "public_port":  2212,
+                                                                                  "uuid":  "b6662cc4-bc67-4434-980e-7ed2a2142e9d",
+                                                                                  "virtual_machine_id":  "cf8592df-86ac-472f-8703-64bde094eb49",
+                                                                                  "vm_guest_ip":  ""
+                                                                              },
+                                                                              {
+                                                                                  "private_port":  22,
+                                                                                  "protocol":  "tcp",
+                                                                                  "public_port":  2221,
+                                                                                  "uuid":  "1cdd1743-9e08-46c1-890d-b3b9ace7b209",
+                                                                                  "virtual_machine_id":  "72e9faeb-ce4e-4bc5-898e-86d62756935f",
+                                                                                  "vm_guest_ip":  ""
+                                                                              },
+                                                                              {
+                                                                                  "private_port":  22,
+                                                                                  "protocol":  "tcp",
+                                                                                  "public_port":  2222,
+                                                                                  "uuid":  "10d502bc-9213-4d9f-a2d9-a7b022a3ccc9",
+                                                                                  "virtual_machine_id":  "41d64d62-b993-48ef-a2a4-723ac3d47f11",
+                                                                                  "vm_guest_ip":  ""
+                                                                              },
+                                                                              {
+                                                                                  "private_port":  80,
+                                                                                  "protocol":  "tcp",
+                                                                                  "public_port":  80,
+                                                                                  "uuid":  "f2316536-e55c-49c4-807c-4fb466a76fb9",
+                                                                                  "virtual_machine_id":  "e9bd247d-a45b-4196-baba-63c0cb212834",
+                                                                                  "vm_guest_ip":  "192.168.50.10"
+                                                                              }
+                                                                          ],
+                                                              "id":  "15bdd11e-a796-4e95-948d-2a526e511428",
+                                                              "ip_address_id":  "15bdd11e-a796-4e95-948d-2a526e511428",
+                                                              "managed":  false,
+                                                              "project":  null
+                                                          }
+                                            },
+                                 "type":  "cloudstack_port_forward",
+                                 "address":  "cloudstack_port_forward.main"
+                             }
+                         ],
+    "variables":  {
+                      "offering_lb":  {
+                                          "value":  "Small"
+                                      },
+                      "offering_db":  {
+                                          "value":  "Small"
+                                      },
+                      "offering_app":  {
+                                           "value":  "Small"
+                                       }
+                  }
+}

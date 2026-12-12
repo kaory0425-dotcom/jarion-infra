@@ -1,0 +1,261 @@
+﻿[2026-12-12 19:12:14] === stage 4 start ===
+[2026-12-12 19:12:18] lb01> echo worker_connections-not-enough: $(sudo grep -c 'worker_connections are not enough' /var/log/nginx/error.log); echo upstream-timed-out: $(sudo grep -c 'upstream timed out' /var/log/nginx/jarion_error.log); grep -E 'worker_connections|worker_processes' /etc/nginx/nginx.conf; sudo tail -n 3 /var/log/nginx/error.log | cut -c1-200
+worker_connections-not-enough: 0
+upstream-timed-out: 0
+worker_processes auto;
+	worker_connections 768;
+2026/12/12 08:46:56 [notice] 2653#2653: using inherited sockets from "5;6;"
+[2026-12-12 19:12:19] lb02> echo worker_connections-not-enough: $(sudo grep -c 'worker_connections are not enough' /var/log/nginx/error.log); echo upstream-timed-out: $(sudo grep -c 'upstream timed out' /var/log/nginx/jarion_error.log); grep -E 'worker_connections|worker_processes' /etc/nginx/nginx.conf; sudo tail -n 3 /var/log/nginx/error.log | cut -c1-200
+worker_connections-not-enough: 0
+upstream-timed-out: 0
+worker_processes auto;
+	worker_connections 768;
+2026/12/12 08:46:57 [notice] 2659#2659: using inherited sockets from "5;6;"
+[2026-12-12 19:12:20] terraform plan (stage4-final-design): db_primary=db01 egress_lockdown=false ha_profile=tuned perf_profile=tuned 
+No changes. Your infrastructure matches the configuration.
+and found no differences, so no changes are needed.
+[2026-12-12 19:12:21] terraform apply (stage4-final-design)
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+[2026-12-12 19:12:22] wait 20s (settle)
+[2026-12-12 19:12:43] --- 4-1 LB failover run 1 (VIP holder: lb02) ---
+[2026-12-12 19:12:43] db02> bash /tmp/jarion-remote/bg-probe.sh lb-failover-1 40 /
+2026-12-12 10:12:44 탐침 시작: lb-failover-1 (40초, / )
+[2026-12-12 19:12:43] wait 8s (baseline before injection)
+[2026-12-12 19:12:51] lb02> date '+%F %T.%3N INJECT: stop nginx on VIP holder'; sudo systemctl stop nginx
+2026-12-12 10:12:53.188 INJECT: stop nginx on VIP holder
+[2026-12-12 19:12:52] wait 36s (observe)
+[2026-12-12 19:13:28] db02> bash /tmp/jarion-remote/probe-result.sh lb-failover-1
+--- 탐침 lb-failover-1 ---
+10:12:44.944  status=200  정상  served_by=app02
+10:12:53.351  status=0  실패  served_by=
+10:12:54.553  status=200  정상  served_by=app01
+--- 탐침 요약 ---
+전체 요청       : 196
+실패            : 6
+성공률          : 96.939%
+가장 긴 중단    : 1.2초
+중단 시작 시각  : 10:12:53.351
+1초 넘게 걸린 요청 : 1 / 196
+[2026-12-12 19:13:28] lb02> sudo systemctl start nginx; date '+%F %T cleanup: nginx started again'
+2026-12-12 10:13:30 cleanup: nginx started again
+[2026-12-12 19:13:30] VIP holder after run 1: lb01
+[2026-12-12 19:13:30] wait 10s (settle)
+[2026-12-12 19:13:40] --- 4-1 LB failover run 2 (VIP holder: lb01) ---
+[2026-12-12 19:13:40] db02> bash /tmp/jarion-remote/bg-probe.sh lb-failover-2 40 /
+2026-12-12 10:13:42 탐침 시작: lb-failover-2 (40초, / )
+[2026-12-12 19:13:41] wait 8s (baseline before injection)
+[2026-12-12 19:13:49] lb01> date '+%F %T.%3N INJECT: stop nginx on VIP holder'; sudo systemctl stop nginx
+2026-12-12 10:13:50.917 INJECT: stop nginx on VIP holder
+[2026-12-12 19:13:49] wait 36s (observe)
+[2026-12-12 19:14:25] db02> bash /tmp/jarion-remote/probe-result.sh lb-failover-2
+--- 탐침 lb-failover-2 ---
+10:13:42.665  status=200  정상  served_by=app01
+10:13:51.072  status=0  실패  served_by=
+10:13:52.674  status=200  정상  served_by=app01
+--- 탐침 요약 ---
+전체 요청       : 196
+실패            : 8
+성공률          : 95.918%
+가장 긴 중단    : 1.6초
+중단 시작 시각  : 10:13:51.072
+1초 넘게 걸린 요청 : 1 / 196
+[2026-12-12 19:14:26] lb01> sudo systemctl start nginx; date '+%F %T cleanup: nginx started again'
+2026-12-12 10:14:28 cleanup: nginx started again
+[2026-12-12 19:14:27] VIP holder after run 2: lb02
+[2026-12-12 19:14:27] wait 10s (settle)
+[2026-12-12 19:14:39] --- 4-1 LB failover run 3 (VIP holder: lb02) ---
+[2026-12-12 19:14:39] db02> bash /tmp/jarion-remote/bg-probe.sh lb-failover-3 40 /
+2026-12-12 10:14:41 탐침 시작: lb-failover-3 (40초, / )
+[2026-12-12 19:14:40] wait 8s (baseline before injection)
+[2026-12-12 19:14:48] lb02> date '+%F %T.%3N INJECT: stop nginx on VIP holder'; sudo systemctl stop nginx
+2026-12-12 10:14:49.994 INJECT: stop nginx on VIP holder
+[2026-12-12 19:14:48] wait 36s (observe)
+[2026-12-12 19:15:24] db02> bash /tmp/jarion-remote/probe-result.sh lb-failover-3
+--- 탐침 lb-failover-3 ---
+10:14:41.752  status=200  정상  served_by=app01
+10:14:50.160  status=0  실패  served_by=
+10:14:51.561  status=200  정상  served_by=app01
+--- 탐침 요약 ---
+전체 요청       : 196
+실패            : 7
+성공률          : 96.429%
+가장 긴 중단    : 1.4초
+중단 시작 시각  : 10:14:50.160
+1초 넘게 걸린 요청 : 1 / 196
+[2026-12-12 19:15:25] lb02> sudo systemctl start nginx; date '+%F %T cleanup: nginx started again'
+2026-12-12 10:15:26 cleanup: nginx started again
+[2026-12-12 19:15:26] VIP holder after run 3: lb01
+[2026-12-12 19:15:26] wait 10s (settle)
+[2026-12-12 19:15:36] --- 4-2 app failure run 1 ---
+[2026-12-12 19:15:36] db02> bash /tmp/jarion-remote/bg-probe.sh app-failover-1 40 /
+2026-12-12 10:15:37 탐침 시작: app-failover-1 (40초, / )
+[2026-12-12 19:15:36] wait 8s (baseline before injection)
+[2026-12-12 19:15:44] app01> date '+%F %T.%3N INJECT: freeze jarion-app (SIGSTOP)'; sudo systemctl kill -s STOP jarion-app
+Warning: Permanently added '[<PUBLIC_IP>]:2211' (ED25519) to the list of known hosts.
+2026-12-12 10:15:46.746 INJECT: freeze jarion-app (SIGSTOP)
+[2026-12-12 19:15:45] wait 36s (observe)
+[2026-12-12 19:16:21] db02> bash /tmp/jarion-remote/probe-result.sh app-failover-1
+--- 탐침 app-failover-1 ---
+10:15:37.995  status=200  정상  served_by=app02
+--- 탐침 요약 ---
+전체 요청       : 191
+실패            : 0
+성공률          : 100.000%
+가장 긴 중단    : 0.0초
+1초 넘게 걸린 요청 : 1 / 191
+[2026-12-12 19:16:22] app01> sudo systemctl kill -s CONT jarion-app; date '+%F %T cleanup: app resumed'
+2026-12-12 10:16:23 cleanup: app resumed
+[2026-12-12 19:16:22] wait 75s (nginx puts app01 back after fail_timeout (60s))
+[2026-12-12 19:17:37] --- 4-2 app failure run 2 ---
+[2026-12-12 19:17:37] db02> bash /tmp/jarion-remote/bg-probe.sh app-failover-2 40 /
+2026-12-12 10:17:39 탐침 시작: app-failover-2 (40초, / )
+[2026-12-12 19:17:38] wait 8s (baseline before injection)
+[2026-12-12 19:17:46] app01> date '+%F %T.%3N INJECT: freeze jarion-app (SIGSTOP)'; sudo systemctl kill -s STOP jarion-app
+2026-12-12 10:17:48.616 INJECT: freeze jarion-app (SIGSTOP)
+[2026-12-12 19:17:47] wait 36s (observe)
+[2026-12-12 19:18:23] db02> bash /tmp/jarion-remote/probe-result.sh app-failover-2
+--- 탐침 app-failover-2 ---
+10:17:39.772  status=200  정상  served_by=app02
+--- 탐침 요약 ---
+전체 요청       : 191
+실패            : 0
+성공률          : 100.000%
+가장 긴 중단    : 0.0초
+1초 넘게 걸린 요청 : 1 / 191
+[2026-12-12 19:18:24] app01> sudo systemctl kill -s CONT jarion-app; date '+%F %T cleanup: app resumed'
+2026-12-12 10:18:25 cleanup: app resumed
+[2026-12-12 19:18:24] wait 75s (nginx puts app01 back after fail_timeout (60s))
+[2026-12-12 19:19:39] --- 4-2 app failure run 3 ---
+[2026-12-12 19:19:39] db02> bash /tmp/jarion-remote/bg-probe.sh app-failover-3 40 /
+2026-12-12 10:19:41 탐침 시작: app-failover-3 (40초, / )
+[2026-12-12 19:19:40] wait 8s (baseline before injection)
+[2026-12-12 19:19:48] app01> date '+%F %T.%3N INJECT: freeze jarion-app (SIGSTOP)'; sudo systemctl kill -s STOP jarion-app
+2026-12-12 10:19:51.366 INJECT: freeze jarion-app (SIGSTOP)
+[2026-12-12 19:19:50] wait 36s (observe)
+[2026-12-12 19:20:26] db02> bash /tmp/jarion-remote/probe-result.sh app-failover-3
+--- 탐침 app-failover-3 ---
+10:19:41.627  status=200  정상  served_by=app02
+--- 탐침 요약 ---
+전체 요청       : 191
+실패            : 0
+성공률          : 100.000%
+가장 긴 중단    : 0.0초
+1초 넘게 걸린 요청 : 1 / 191
+[2026-12-12 19:20:26] app01> sudo systemctl kill -s CONT jarion-app; date '+%F %T cleanup: app resumed'
+2026-12-12 10:20:28 cleanup: app resumed
+[2026-12-12 19:20:27] wait 75s (nginx puts app01 back after fail_timeout (60s))
+[2026-12-12 19:21:42] --- 4-3 DB failover ---
+[2026-12-12 19:21:42] db01> sudo jarion-reset
+초기화 완료
+  행사 1: 남은 좌석 500/500
+  행사 2: 남은 좌석 200/200
+  행사 3: 남은 좌석 1000/1000
+[2026-12-12 19:21:43] db02> bash /tmp/jarion-remote/bg-probe.sh db-failover 90 /api/events/3/reserve --write
+2026-12-12 10:21:45 탐침 시작: db-failover (90초, /api/events/3/reserve --write)
+[2026-12-12 19:21:44] wait 12s (baseline before injection)
+[2026-12-12 19:21:56] db01> date '+%F %T.%3N INJECT: stop postgresql on primary'; sudo systemctl stop postgresql
+2026-12-12 10:21:58.198 INJECT: stop postgresql on primary
+[2026-12-12 19:21:57] wait 5s (operator reaction time (scripted))
+[2026-12-12 19:22:02] db02> sudo jarion-pg-promote
+10:22:03.685 승격 시작
+10:22:04.082 승격 완료 (쓰기 가능)
+승격 소요 시간: 0.40초
+[2026-12-12 19:22:02] wait 75s (observe until probe ends)
+[2026-12-12 19:23:17] db02> bash /tmp/jarion-remote/probe-result.sh db-failover
+--- 탐침 db-failover ---
+10:21:45.590  status=201  정상  served_by=app02
+10:21:58.402  status=503  실패  served_by=app01
+10:22:04.007  status=201  정상  served_by=app01
+--- 탐침 요약 ---
+전체 요청       : 450
+실패            : 28
+성공률          : 93.778%
+가장 긴 중단    : 5.6초
+중단 시작 시각  : 10:21:58.402
+1초 넘게 걸린 요청 : 0 / 450
+[2026-12-12 19:23:18] db02> sudo jarion-rpo-check /opt/jarion/tests/results/db-failover.csv
+성공 응답을 받은 예약 : 422건
+DB에 남아 있는 예약   : 422건
+유실                  : 0건
+[2026-12-12 19:23:19] db02> sudo jarion-db-status
+역할            : primary (읽기·쓰기)
+연결된 standby  :
+  (없음)
+행사별 좌석     :
+  행사 1: 정원 500, 남은 좌석 500, 예약 0
+  행사 2: 정원 200, 남은 좌석 200, 예약 0
+  행사 3: 정원 1000, 남은 좌석 578, 예약 422
+[2026-12-12 19:23:19] --- 4-3b switch back to db01 ---
+[2026-12-12 19:23:19] db01> sudo jarion-pg-rejoin 192.168.50.32 --yes
+standby 재구성 완료: 4초
+[2026-12-12 19:23:24] wait 10s (db01 catches up as standby)
+[2026-12-12 19:23:34] db02> date '+%F %T planned switchover: stop db02'; sudo systemctl stop postgresql
+2026-12-12 10:23:36 planned switchover: stop db02
+[2026-12-12 19:23:35] db01> sudo jarion-pg-promote
+10:23:37.070 승격 시작
+10:23:37.466 승격 완료 (쓰기 가능)
+승격 소요 시간: 0.40초
+[2026-12-12 19:23:36] db02> sudo jarion-pg-rejoin 192.168.50.31 --yes
+standby 재구성 완료: 4초
+[2026-12-12 19:23:41] wait 5s (settle)
+[2026-12-12 19:23:46] db01> sudo jarion-db-status
+역할            : primary (읽기·쓰기)
+연결된 standby  :
+  db02 192.168.50.32 state=streaming 지연바이트=0 replay_lag=00:00:00.000759
+행사별 좌석     :
+  행사 1: 정원 500, 남은 좌석 500, 예약 0
+  행사 2: 정원 200, 남은 좌석 200, 예약 0
+  행사 3: 정원 1000, 남은 좌석 578, 예약 422
+[2026-12-12 19:23:47] db02> sudo jarion-db-status
+역할            : standby (읽기 전용)
+수신 상태       : streaming
+마지막 재생 시각: 
+복제 지연(초)   : 0
+행사별 좌석     :
+  행사 1: 정원 500, 남은 좌석 500, 예약 0
+  행사 2: 정원 200, 남은 좌석 200, 예약 0
+  행사 3: 정원 1000, 남은 좌석 578, 예약 422
+[2026-12-12 19:23:47] --- 4-4 backup / restore drill ---
+[2026-12-12 19:23:47] db02> sudo jarion-backup
+2026-12-12 10:23:49 백업 완료 /var/backups/jarion/jarion-20261212-102349.dump (10067바이트, 0.19초)
+[2026-12-12 19:23:48] db02> sudo jarion-restore-drill
+복구할 백업   : /var/backups/jarion/jarion-20261212-102349.dump
+백업 나이     : 0초 (이만큼의 데이터가 백업 기준 RPO)
+체크섬        : 일치
+10:23:49 복구 시작
+10:23:54 복구 완료
+--- 복구 리허설 결과 ---
+events 행 수       : 복구본 3 / 운영 3
+reservations 행 수 : 복구본 422 / 운영 422 (차이 = 백업 이후 들어온 예약)
+복구 소요 시간     : 4.55초 (새 서버 준비 + 복원)
+[2026-12-12 19:23:55] db02> sudo tail -n 5 /var/log/jarion/backup.log; ls -la /var/backups/jarion | tail -n 6
+2026-12-12 09:15:01 백업 완료 /var/backups/jarion/jarion-20261212-091501.dump (4846바이트, 0.18초)
+2026-12-12 09:30:02 백업 완료 /var/backups/jarion/jarion-20261212-093001.dump (10160바이트, 0.18초)
+2026-12-12 09:45:01 백업 완료 /var/backups/jarion/jarion-20261212-094501.dump (4847바이트, 0.17초)
+2026-12-12 10:00:01 백업 완료 /var/backups/jarion/jarion-20261212-100001.dump (10118바이트, 0.17초)
+2026-12-12 10:15:01 백업 완료 /var/backups/jarion/jarion-20261212-101501.dump (10118바이트, 0.18초)
+ls: cannot open directory '/var/backups/jarion': Permission denied
+[2026-12-12 19:23:55] --- 4-5 SLO steady load (5 min) ---
+[2026-12-12 19:23:55] db02> cd /opt/jarion/tests && ./run.sh steady slo -e RATE=50 -e DURATION=5m > /dev/null 2>&1; bash /tmp/jarion-remote/summary.sh steady-slo
+--- steady-slo-20261212-102357.txt ---
+checks.........................: 100.00% 15001 out of 15001
+errors.........................: 0.00%   0 out of 15001
+http_req_duration..............: avg=1.37ms  min=495.31µs med=1.27ms  max=500.76ms p(90)=1.44ms   p(95)=1.47ms  
+http_reqs......................: 15001   50.002907/s
+종료: 2026-12-12 10:28:57 (k6 종료 코드 0. 0 = 목표 달성, 99 = 목표 미달)
+[2026-12-12 19:28:56] db02> bash /tmp/jarion-remote/sli.sh 5
+--- SLI, 최근 5분 (2026-12-12 10:28:58) ---
+  가용성(1분 창) 최저 : 100.000%
+  가용성 평균        : 100.000%
+  앱 p95 지연 최고   : 38.8 ms
+--- 최근 5분 동안 발생한 경보 ---
+  (없음)
+[2026-12-12 19:28:56] db02> bash /tmp/jarion-remote/cpu.sh 5
+--- 서버별 최고 CPU 사용률, 최근 5분 (2026-12-12 10:28:58) ---
+  app01: 1.7%
+  app02: 1.7%
+  db01: 10.8%
+  db02: 36.2%
+  lb01: 4.4%
+  lb02: 2.4%
+[2026-12-12 19:28:57] === stage 4 done. Log: C:\Users\hesti\OneDrive\바탕 화면\학번_이름_최종과제\evidence\logs\stage4-availability.txt ===

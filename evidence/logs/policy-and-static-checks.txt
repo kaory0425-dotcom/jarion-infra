@@ -1,0 +1,40 @@
+# 정책 검사와 정적 분석 실행 기록
+# 실행 위치: AI 작업 환경(Ubuntu 24.04). 실행 시각: 2026-12-12 20:46:10 KST (최종 코드 기준)
+# 입력: 본인 PC에서 terraform show -json 으로 뽑은 실제 plan 에서 정책이 보는 항목만 남긴 파일(evidence/logs/plan-sanitized.json)
+# 도구: Conftest: 0.56.0, TFLint version 0.53.0, checkov 3.4.6, gitleaks 8.21.2
+
+## 1. conftest verify (정책 단위 시험)
+11 tests, 11 passed, 0 warnings, 0 failures, 0 exceptions, 0 skipped
+
+## 2. conftest test: 실제 plan (통과해야 한다)
+8 tests, 8 passed, 0 warnings, 0 failures, 0 exceptions
+
+## 3. conftest test: 실제 plan 에서 SSH 허용 대역만 0.0.0.0/0 으로 바꾼 입력 (거부되어야 한다)
+FAIL - plan-bad-ssh.json - main - cloudstack_firewall.main: 포트 2201 를 0.0.0.0/0 에 열 수 없다 (SSH 등 관리 포트는 VPN 대역만 허용)
+FAIL - plan-bad-ssh.json - main - cloudstack_firewall.main: 포트 2202 를 0.0.0.0/0 에 열 수 없다 (SSH 등 관리 포트는 VPN 대역만 허용)
+FAIL - plan-bad-ssh.json - main - cloudstack_firewall.main: 포트 2211 를 0.0.0.0/0 에 열 수 없다 (SSH 등 관리 포트는 VPN 대역만 허용)
+FAIL - plan-bad-ssh.json - main - cloudstack_firewall.main: 포트 2212 를 0.0.0.0/0 에 열 수 없다 (SSH 등 관리 포트는 VPN 대역만 허용)
+FAIL - plan-bad-ssh.json - main - cloudstack_firewall.main: 포트 2221 를 0.0.0.0/0 에 열 수 없다 (SSH 등 관리 포트는 VPN 대역만 허용)
+FAIL - plan-bad-ssh.json - main - cloudstack_firewall.main: 포트 2222 를 0.0.0.0/0 에 열 수 없다 (SSH 등 관리 포트는 VPN 대역만 허용)
+
+8 tests, 2 passed, 0 warnings, 6 failures, 0 exceptions
+
+## 4. conftest test: 실제 plan 에 DB 포트(5432) 포워딩을 추가하고 lb01 의 owner 태그를 지운 입력 (거부되어야 한다)
+FAIL - plan-bad-db.json - main - cloudstack_instance.node["lb01"]: 필수 태그 "owner" 가 없다
+FAIL - plan-bad-db.json - main - cloudstack_port_forward.main: 내부 포트 5432 를 공용 IP 로 포워딩할 수 없다
+
+8 tests, 6 passed, 0 warnings, 2 failures, 0 exceptions
+
+## 5. tflint --recursive (출력이 없으면 발견 0건)
+tflint 종료 코드: 0
+
+## 6. checkov (사용자 정의 정책 포함)
+      6 Check: CKV2_JARION_1: "CloudStack 인스턴스에 tags 가 지정되어 있어야 한다"
+      6 Check: CKV2_JARION_2: "CloudStack 인스턴스에 user_data(cloud-init)가 지정되어 있어야 한다"
+      6 Check: CKV2_JARION_3: "CloudStack 인스턴스의 사설 IP(ip_address)가 고정되어 있어야 한다"
+      4 Check: CKV2_JARION_4: "random_password 길이는 8자 이상이어야 한다"
+      1 Passed checks: 22, Failed checks: 0, Skipped checks: 0
+
+## 7. gitleaks (제출 폴더 전체: 코드, 문서, 로그, 결과 파일)
+8:46PM INF scan completed in 330ms
+8:46PM INF no leaks found

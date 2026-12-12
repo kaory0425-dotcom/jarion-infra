@@ -1,0 +1,14 @@
+﻿[2026-12-12 20:16:38] === stage 7 start ===
+[2026-12-12 20:16:38] terraform version
+Terraform v1.17.3
+on windows_amd64
+
+[2026-12-12 20:16:39] terraform fmt -check -recursive
+terraform.tfvars
+fmt exit code: 3 (0 = formatted)
+[2026-12-12 20:16:39] terraform validate
+Success! The configuration is valid.
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+[2026-12-12 20:16:41] sanitized plan written: 9 resources
+[2026-12-12 20:16:41] === stage 7 done. Log: C:\Users\hesti\OneDrive\바탕 화면\학번_이름_최종과제\evidence\logs\stage7-checks.txt ===

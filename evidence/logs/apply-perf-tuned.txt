@@ -1,0 +1,370 @@
+﻿module.config_lb["lb02"].terraform_data.this: Destroying... [id=72bf952c-7803-82ed-f3f9-90ba4c35a01a]
+module.config_lb["lb01"].terraform_data.this: Destroying... [id=6c944e08-b1b8-ceb5-1a95-e03e22472065]
+module.config_lb["lb02"].terraform_data.this: Destruction complete after 0s
+module.config_lb["lb01"].terraform_data.this: Destruction complete after 0s
+module.config_app["app02"].terraform_data.this: Destroying... [id=40aef728-78b3-fe1c-ff78-c605aa7dbabd]
+module.config_app["app02"].terraform_data.this: Destruction complete after 0s
+module.config_app["app01"].terraform_data.this: Destroying... [id=9fa8e673-b3a0-db5d-ecc3-36bffd011380]
+module.config_app["app01"].terraform_data.this: Destruction complete after 0s
+module.config_app["app02"].terraform_data.this: Creating...
+module.config_app["app01"].terraform_data.this: Creating...
+module.config_app["app02"].terraform_data.this: Provisioning with 'remote-exec'...
+module.config_app["app01"].terraform_data.this: Provisioning with 'remote-exec'...
+module.config_app["app02"].terraform_data.this (remote-exec): Connecting to remote host via SSH...
+module.config_app["app02"].terraform_data.this (remote-exec):   Host: <PUBLIC_IP>
+module.config_app["app02"].terraform_data.this (remote-exec):   User: ubuntu
+module.config_app["app02"].terraform_data.this (remote-exec):   Password: false
+module.config_app["app02"].terraform_data.this (remote-exec):   Private key: true
+module.config_app["app02"].terraform_data.this (remote-exec):   Certificate: false
+module.config_app["app02"].terraform_data.this (remote-exec):   SSH Agent: false
+module.config_app["app02"].terraform_data.this (remote-exec):   Checking Host Key: false
+module.config_app["app02"].terraform_data.this (remote-exec):   Target Platform: unix
+module.config_app["app01"].terraform_data.this (remote-exec): Connecting to remote host via SSH...
+module.config_app["app01"].terraform_data.this (remote-exec):   Host: <PUBLIC_IP>
+module.config_app["app01"].terraform_data.this (remote-exec):   User: ubuntu
+module.config_app["app01"].terraform_data.this (remote-exec):   Password: false
+module.config_app["app01"].terraform_data.this (remote-exec):   Private key: true
+module.config_app["app01"].terraform_data.this (remote-exec):   Certificate: false
+module.config_app["app01"].terraform_data.this (remote-exec):   SSH Agent: false
+module.config_app["app01"].terraform_data.this (remote-exec):   Checking Host Key: false
+module.config_app["app01"].terraform_data.this (remote-exec):   Target Platform: unix
+module.config_app["app02"].terraform_data.this (remote-exec): Connected!
+module.config_app["app01"].terraform_data.this (remote-exec): Connected!
+module.config_app["app02"].terraform_data.this: Provisioning with 'file'...
+module.config_app["app02"].terraform_data.this: Provisioning with 'file'...
+module.config_app["app02"].terraform_data.this: Provisioning with 'file'...
+module.config_app["app01"].terraform_data.this: Provisioning with 'file'...
+module.config_app["app02"].terraform_data.this: Provisioning with 'remote-exec'...
+module.config_app["app02"].terraform_data.this (remote-exec): Connecting to remote host via SSH...
+module.config_app["app02"].terraform_data.this (remote-exec):   Host: <PUBLIC_IP>
+module.config_app["app02"].terraform_data.this (remote-exec):   User: ubuntu
+module.config_app["app02"].terraform_data.this (remote-exec):   Password: false
+module.config_app["app02"].terraform_data.this (remote-exec):   Private key: true
+module.config_app["app02"].terraform_data.this (remote-exec):   Certificate: false
+module.config_app["app02"].terraform_data.this (remote-exec):   SSH Agent: false
+module.config_app["app02"].terraform_data.this (remote-exec):   Checking Host Key: false
+module.config_app["app02"].terraform_data.this (remote-exec):   Target Platform: unix
+module.config_app["app01"].terraform_data.this: Provisioning with 'file'...
+module.config_app["app02"].terraform_data.this (remote-exec): Connected!
+module.config_app["app01"].terraform_data.this: Provisioning with 'file'...
+module.config_app["app02"].terraform_data.this (remote-exec): 8개 파일을 풀었다
+module.config_app["app02"].terraform_data.this (remote-exec): [jarion 09:39:02] 노드 app02 (역할 app) 설정 시작
+module.config_app["app02"].terraform_data.this (remote-exec): Reading package lists... 0%
+module.config_app["app02"].terraform_data.this (remote-exec): Reading package lists... 100%
+module.config_app["app02"].terraform_data.this (remote-exec): Reading package lists... Done
+module.config_app["app02"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_app["app02"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_app["app02"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_app["app02"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_app["app02"].terraform_data.this (remote-exec): Building dependency tree... Done
+module.config_app["app02"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_app["app02"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_app["app02"].terraform_data.this (remote-exec): Reading state information... Done
+module.config_app["app01"].terraform_data.this: Provisioning with 'remote-exec'...
+module.config_app["app01"].terraform_data.this (remote-exec): Connecting to remote host via SSH...
+module.config_app["app01"].terraform_data.this (remote-exec):   Host: <PUBLIC_IP>
+module.config_app["app01"].terraform_data.this (remote-exec):   User: ubuntu
+module.config_app["app01"].terraform_data.this (remote-exec):   Password: false
+module.config_app["app01"].terraform_data.this (remote-exec):   Private key: true
+module.config_app["app01"].terraform_data.this (remote-exec):   Certificate: false
+module.config_app["app01"].terraform_data.this (remote-exec):   SSH Agent: false
+module.config_app["app01"].terraform_data.this (remote-exec):   Checking Host Key: false
+module.config_app["app01"].terraform_data.this (remote-exec):   Target Platform: unix
+module.config_app["app02"].terraform_data.this (remote-exec): curl is already the newest version (8.5.0-2ubuntu10.16).
+module.config_app["app02"].terraform_data.this (remote-exec): ufw is already the newest version (0.36.2-6).
+module.config_app["app02"].terraform_data.this (remote-exec): nftables is already the newest version (1.0.9-1ubuntu0.2).
+module.config_app["app02"].terraform_data.this (remote-exec): prometheus-node-exporter is already the newest version (1.7.0-1ubuntu0.3).
+module.config_app["app01"].terraform_data.this (remote-exec): Connected!
+module.config_app["app02"].terraform_data.this (remote-exec): 0 upgraded, 0 newly installed, 0 to remove and 278 not upgraded.
+module.config_app["app01"].terraform_data.this (remote-exec): 8개 파일을 풀었다
+module.config_app["app01"].terraform_data.this (remote-exec): [jarion 09:39:03] 노드 app01 (역할 app) 설정 시작
+module.config_app["app01"].terraform_data.this (remote-exec): Reading package lists... 0%
+module.config_app["app01"].terraform_data.this (remote-exec): Reading package lists... 100%
+module.config_app["app01"].terraform_data.this (remote-exec): Reading package lists... Done
+module.config_app["app01"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_app["app01"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_app["app01"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_app["app01"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_app["app01"].terraform_data.this (remote-exec): Building dependency tree... Done
+module.config_app["app01"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_app["app01"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_app["app01"].terraform_data.this (remote-exec): Reading state information... Done
+module.config_app["app01"].terraform_data.this (remote-exec): curl is already the newest version (8.5.0-2ubuntu10.16).
+module.config_app["app01"].terraform_data.this (remote-exec): ufw is already the newest version (0.36.2-6).
+module.config_app["app01"].terraform_data.this (remote-exec): nftables is already the newest version (1.0.9-1ubuntu0.2).
+module.config_app["app01"].terraform_data.this (remote-exec): prometheus-node-exporter is already the newest version (1.7.0-1ubuntu0.3).
+module.config_app["app01"].terraform_data.this (remote-exec): 0 upgraded, 0 newly installed, 0 to remove and 278 not upgraded.
+module.config_app["app02"].terraform_data.this (remote-exec): Reading package lists... 0%
+module.config_app["app02"].terraform_data.this (remote-exec): Reading package lists... 100%
+module.config_app["app02"].terraform_data.this (remote-exec): Reading package lists... Done
+module.config_app["app02"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_app["app02"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_app["app02"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_app["app02"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_app["app02"].terraform_data.this (remote-exec): Building dependency tree... Done
+module.config_app["app02"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_app["app02"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_app["app02"].terraform_data.this (remote-exec): Reading state information... Done
+module.config_app["app02"].terraform_data.this (remote-exec): python3-flask is already the newest version (3.0.2-1ubuntu1.1).
+module.config_app["app02"].terraform_data.this (remote-exec): gunicorn is already the newest version (20.1.0-6ubuntu0.1).
+module.config_app["app02"].terraform_data.this (remote-exec): python3-psycopg2 is already the newest version (2.9.9-1build1).
+module.config_app["app02"].terraform_data.this (remote-exec): python3-redis is already the newest version (4.3.4-3).
+module.config_app["app02"].terraform_data.this (remote-exec): python3-prometheus-client is already the newest version (0.19.0+ds1-1).
+module.config_app["app02"].terraform_data.this (remote-exec): 0 upgraded, 0 newly installed, 0 to remove and 278 not upgraded.
+module.config_app["app01"].terraform_data.this (remote-exec): Reading package lists... 0%
+module.config_app["app01"].terraform_data.this (remote-exec): Reading package lists... 100%
+module.config_app["app01"].terraform_data.this (remote-exec): Reading package lists... Done
+module.config_app["app01"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_app["app01"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_app["app01"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_app["app01"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_app["app01"].terraform_data.this (remote-exec): Building dependency tree... Done
+module.config_app["app01"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_app["app01"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_app["app01"].terraform_data.this (remote-exec): Reading state information... Done
+module.config_app["app01"].terraform_data.this (remote-exec): python3-flask is already the newest version (3.0.2-1ubuntu1.1).
+module.config_app["app01"].terraform_data.this (remote-exec): gunicorn is already the newest version (20.1.0-6ubuntu0.1).
+module.config_app["app01"].terraform_data.this (remote-exec): python3-psycopg2 is already the newest version (2.9.9-1build1).
+module.config_app["app01"].terraform_data.this (remote-exec): python3-redis is already the newest version (4.3.4-3).
+module.config_app["app01"].terraform_data.this (remote-exec): python3-prometheus-client is already the newest version (0.19.0+ds1-1).
+module.config_app["app01"].terraform_data.this (remote-exec): 0 upgraded, 0 newly installed, 0 to remove and 278 not upgraded.
+module.config_app["app01"].terraform_data.this (remote-exec): curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+module.config_app["app01"].terraform_data.this (remote-exec): {"node":"app01","status":"ok"}
+
+module.config_app["app01"].terraform_data.this (remote-exec): {"node":"app01","status":"ready"}
+
+module.config_app["app01"].terraform_data.this (remote-exec):   Status: active
+module.config_app["app01"].terraform_data.this (remote-exec):   Logging: on (low)
+module.config_app["app01"].terraform_data.this (remote-exec):   Default: deny (incoming), allow (outgoing), disabled (routed)
+module.config_app["app01"].terraform_data.this (remote-exec):   New profiles: skip
+
+module.config_app["app01"].terraform_data.this (remote-exec):   To                         Action      From
+module.config_app["app01"].terraform_data.this (remote-exec):   --                         ------      ----
+module.config_app["app01"].terraform_data.this (remote-exec):   22/tcp                     ALLOW IN    Anywhere
+module.config_app["app01"].terraform_data.this (remote-exec):   9100/tcp                   ALLOW IN    192.168.50.32
+module.config_app["app01"].terraform_data.this (remote-exec):   8000/tcp                   ALLOW IN    192.168.50.11
+module.config_app["app01"].terraform_data.this (remote-exec):   8000/tcp                   ALLOW IN    192.168.50.12
+module.config_app["app01"].terraform_data.this (remote-exec):   8000/tcp                   ALLOW IN    192.168.50.32
+module.config_app["app01"].terraform_data.this (remote-exec):   22/tcp (v6)                ALLOW IN    Anywhere (v6)
+
+module.config_app["app01"].terraform_data.this (remote-exec): [jarion 09:39:09] 노드 app01 설정 완료
+module.config_app["app01"].terraform_data.this: Creation complete after 9s [id=786b9f5b-b6c5-0f0d-2249-67295f61ec1d]
+module.config_app["app02"].terraform_data.this: Still creating... [00m10s elapsed]
+module.config_app["app02"].terraform_data.this: Still creating... [00m20s elapsed]
+module.config_app["app02"].terraform_data.this (remote-exec): curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+module.config_app["app02"].terraform_data.this (remote-exec): {"node":"app02","status":"ok"}
+
+module.config_app["app02"].terraform_data.this (remote-exec): {"node":"app02","status":"ready"}
+
+module.config_app["app02"].terraform_data.this (remote-exec):   Status: active
+module.config_app["app02"].terraform_data.this (remote-exec):   Logging: on (low)
+module.config_app["app02"].terraform_data.this (remote-exec):   Default: deny (incoming), allow (outgoing), disabled (routed)
+module.config_app["app02"].terraform_data.this (remote-exec):   New profiles: skip
+
+module.config_app["app02"].terraform_data.this (remote-exec):   To                         Action      From
+module.config_app["app02"].terraform_data.this (remote-exec):   --                         ------      ----
+module.config_app["app02"].terraform_data.this (remote-exec):   22/tcp                     ALLOW IN    Anywhere
+module.config_app["app02"].terraform_data.this (remote-exec):   9100/tcp                   ALLOW IN    192.168.50.32
+module.config_app["app02"].terraform_data.this (remote-exec):   8000/tcp                   ALLOW IN    192.168.50.11
+module.config_app["app02"].terraform_data.this (remote-exec):   8000/tcp                   ALLOW IN    192.168.50.12
+module.config_app["app02"].terraform_data.this (remote-exec):   8000/tcp                   ALLOW IN    192.168.50.32
+module.config_app["app02"].terraform_data.this (remote-exec):   22/tcp (v6)                ALLOW IN    Anywhere (v6)
+
+module.config_app["app02"].terraform_data.this (remote-exec): [jarion 09:39:23] 노드 app02 설정 완료
+module.config_app["app02"].terraform_data.this: Creation complete after 22s [id=1a670b5b-45d6-6874-c5f2-9d08f7587787]
+module.config_lb["lb02"].terraform_data.this: Creating...
+module.config_lb["lb01"].terraform_data.this: Creating...
+module.config_lb["lb02"].terraform_data.this: Provisioning with 'remote-exec'...
+module.config_lb["lb01"].terraform_data.this: Provisioning with 'remote-exec'...
+module.config_lb["lb02"].terraform_data.this (remote-exec): Connecting to remote host via SSH...
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Host: <PUBLIC_IP>
+module.config_lb["lb02"].terraform_data.this (remote-exec):   User: ubuntu
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Password: false
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Private key: true
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Certificate: false
+module.config_lb["lb02"].terraform_data.this (remote-exec):   SSH Agent: false
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Checking Host Key: false
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Target Platform: unix
+module.config_lb["lb01"].terraform_data.this (remote-exec): Connecting to remote host via SSH...
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Host: <PUBLIC_IP>
+module.config_lb["lb01"].terraform_data.this (remote-exec):   User: ubuntu
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Password: false
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Private key: true
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Certificate: false
+module.config_lb["lb01"].terraform_data.this (remote-exec):   SSH Agent: false
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Checking Host Key: false
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Target Platform: unix
+module.config_lb["lb02"].terraform_data.this (remote-exec): Connected!
+module.config_lb["lb01"].terraform_data.this (remote-exec): Connected!
+module.config_lb["lb01"].terraform_data.this: Provisioning with 'file'...
+module.config_lb["lb02"].terraform_data.this: Provisioning with 'file'...
+module.config_lb["lb01"].terraform_data.this: Provisioning with 'file'...
+module.config_lb["lb02"].terraform_data.this: Provisioning with 'file'...
+module.config_lb["lb02"].terraform_data.this: Provisioning with 'file'...
+module.config_lb["lb01"].terraform_data.this: Provisioning with 'file'...
+module.config_lb["lb01"].terraform_data.this: Provisioning with 'remote-exec'...
+module.config_lb["lb02"].terraform_data.this: Provisioning with 'remote-exec'...
+module.config_lb["lb01"].terraform_data.this (remote-exec): Connecting to remote host via SSH...
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Host: <PUBLIC_IP>
+module.config_lb["lb01"].terraform_data.this (remote-exec):   User: ubuntu
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Password: false
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Private key: true
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Certificate: false
+module.config_lb["lb01"].terraform_data.this (remote-exec):   SSH Agent: false
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Checking Host Key: false
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Target Platform: unix
+module.config_lb["lb02"].terraform_data.this (remote-exec): Connecting to remote host via SSH...
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Host: <PUBLIC_IP>
+module.config_lb["lb02"].terraform_data.this (remote-exec):   User: ubuntu
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Password: false
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Private key: true
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Certificate: false
+module.config_lb["lb02"].terraform_data.this (remote-exec):   SSH Agent: false
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Checking Host Key: false
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Target Platform: unix
+module.config_lb["lb01"].terraform_data.this (remote-exec): Connected!
+module.config_lb["lb02"].terraform_data.this (remote-exec): Connected!
+module.config_lb["lb02"].terraform_data.this (remote-exec): 8개 파일을 풀었다
+module.config_lb["lb01"].terraform_data.this (remote-exec): 8개 파일을 풀었다
+module.config_lb["lb02"].terraform_data.this (remote-exec): [jarion 09:39:25] 노드 lb02 (역할 lb) 설정 시작
+module.config_lb["lb01"].terraform_data.this (remote-exec): [jarion 09:39:25] 노드 lb01 (역할 lb) 설정 시작
+module.config_lb["lb01"].terraform_data.this (remote-exec): Reading package lists... 0%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Reading package lists... 100%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Reading package lists... Done
+module.config_lb["lb02"].terraform_data.this (remote-exec): Reading package lists... 0%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Reading package lists... 100%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Reading package lists... Done
+module.config_lb["lb01"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Building dependency tree... Done
+module.config_lb["lb01"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Reading state information... Done
+module.config_lb["lb01"].terraform_data.this (remote-exec): curl is already the newest version (8.5.0-2ubuntu10.16).
+module.config_lb["lb01"].terraform_data.this (remote-exec): ufw is already the newest version (0.36.2-6).
+module.config_lb["lb02"].terraform_data.this (remote-exec): Building dependency tree... Done
+module.config_lb["lb01"].terraform_data.this (remote-exec): nftables is already the newest version (1.0.9-1ubuntu0.2).
+module.config_lb["lb01"].terraform_data.this (remote-exec): prometheus-node-exporter is already the newest version (1.7.0-1ubuntu0.3).
+module.config_lb["lb02"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Reading state information... Done
+module.config_lb["lb02"].terraform_data.this (remote-exec): curl is already the newest version (8.5.0-2ubuntu10.16).
+module.config_lb["lb02"].terraform_data.this (remote-exec): ufw is already the newest version (0.36.2-6).
+module.config_lb["lb02"].terraform_data.this (remote-exec): nftables is already the newest version (1.0.9-1ubuntu0.2).
+module.config_lb["lb02"].terraform_data.this (remote-exec): prometheus-node-exporter is already the newest version (1.7.0-1ubuntu0.3).
+module.config_lb["lb01"].terraform_data.this (remote-exec): 0 upgraded, 0 newly installed, 0 to remove and 278 not upgraded.
+module.config_lb["lb02"].terraform_data.this (remote-exec): 0 upgraded, 0 newly installed, 0 to remove and 278 not upgraded.
+module.config_lb["lb01"].terraform_data.this (remote-exec): Reading package lists... 0%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Reading package lists... 100%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Reading package lists... Done
+module.config_lb["lb01"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Reading package lists... 0%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Reading package lists... 100%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Reading package lists... Done
+module.config_lb["lb02"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Building dependency tree... 0%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Building dependency tree... Done
+module.config_lb["lb02"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_lb["lb02"].terraform_data.this (remote-exec): Reading state information... Done
+module.config_lb["lb02"].terraform_data.this (remote-exec): nginx is already the newest version (1.24.0-2ubuntu7.21).
+module.config_lb["lb02"].terraform_data.this (remote-exec): keepalived is already the newest version (1:2.2.8-1build2).
+module.config_lb["lb01"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Building dependency tree... 50%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Building dependency tree... Done
+module.config_lb["lb01"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Reading state information... 0%
+module.config_lb["lb01"].terraform_data.this (remote-exec): Reading state information... Done
+module.config_lb["lb01"].terraform_data.this (remote-exec): nginx is already the newest version (1.24.0-2ubuntu7.21).
+module.config_lb["lb01"].terraform_data.this (remote-exec): keepalived is already the newest version (1:2.2.8-1build2).
+module.config_lb["lb01"].terraform_data.this (remote-exec): 0 upgraded, 0 newly installed, 0 to remove and 278 not upgraded.
+module.config_lb["lb02"].terraform_data.this (remote-exec): 0 upgraded, 0 newly installed, 0 to remove and 278 not upgraded.
+module.config_lb["lb01"].terraform_data.this (remote-exec): nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+module.config_lb["lb01"].terraform_data.this (remote-exec): nginx: configuration file /etc/nginx/nginx.conf test is successful
+module.config_lb["lb02"].terraform_data.this (remote-exec): nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+module.config_lb["lb02"].terraform_data.this (remote-exec): nginx: configuration file /etc/nginx/nginx.conf test is successful
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Status: active
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Logging: on (low)
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Default: deny (incoming), allow (outgoing), disabled (routed)
+module.config_lb["lb02"].terraform_data.this (remote-exec):   New profiles: skip
+
+module.config_lb["lb02"].terraform_data.this (remote-exec):   To                         Action      From
+module.config_lb["lb02"].terraform_data.this (remote-exec):   --                         ------      ----
+module.config_lb["lb02"].terraform_data.this (remote-exec):   22/tcp                     ALLOW IN    Anywhere
+module.config_lb["lb02"].terraform_data.this (remote-exec):   9100/tcp                   ALLOW IN    192.168.50.32
+module.config_lb["lb02"].terraform_data.this (remote-exec):   80/tcp                     ALLOW IN    Anywhere
+module.config_lb["lb02"].terraform_data.this (remote-exec):   Anywhere                   ALLOW IN    192.168.50.11
+module.config_lb["lb02"].terraform_data.this (remote-exec):   22/tcp (v6)                ALLOW IN    Anywhere (v6)
+module.config_lb["lb02"].terraform_data.this (remote-exec):   80/tcp (v6)                ALLOW IN    Anywhere (v6)
+
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Status: active
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Logging: on (low)
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Default: deny (incoming), allow (outgoing), disabled (routed)
+module.config_lb["lb01"].terraform_data.this (remote-exec):   New profiles: skip
+
+module.config_lb["lb01"].terraform_data.this (remote-exec):   To                         Action      From
+module.config_lb["lb01"].terraform_data.this (remote-exec):   --                         ------      ----
+module.config_lb["lb01"].terraform_data.this (remote-exec):   22/tcp                     ALLOW IN    Anywhere
+module.config_lb["lb01"].terraform_data.this (remote-exec):   9100/tcp                   ALLOW IN    192.168.50.32
+module.config_lb["lb01"].terraform_data.this (remote-exec):   80/tcp                     ALLOW IN    Anywhere
+module.config_lb["lb01"].terraform_data.this (remote-exec):   Anywhere                   ALLOW IN    192.168.50.12
+module.config_lb["lb01"].terraform_data.this (remote-exec):   22/tcp (v6)                ALLOW IN    Anywhere (v6)
+module.config_lb["lb01"].terraform_data.this (remote-exec):   80/tcp (v6)                ALLOW IN    Anywhere (v6)
+
+module.config_lb["lb01"].terraform_data.this: Still creating... [00m10s elapsed]
+module.config_lb["lb02"].terraform_data.this: Still creating... [00m10s elapsed]
+module.config_lb["lb02"].terraform_data.this (remote-exec): [jarion 09:39:33] VIP 보유 여부: 이 노드가 VIP를 갖고 있다
+module.config_lb["lb02"].terraform_data.this (remote-exec): [jarion 09:39:33] 노드 lb02 설정 완료
+module.config_lb["lb01"].terraform_data.this (remote-exec): [jarion 09:39:33] VIP 보유 여부: VIP 없음(대기)
+module.config_lb["lb01"].terraform_data.this (remote-exec): [jarion 09:39:33] 노드 lb01 설정 완료
+module.config_lb["lb02"].terraform_data.this: Creation complete after 11s [id=0bf21e1d-5f5a-5d9a-7946-c3e6d27957d5]
+module.config_lb["lb01"].terraform_data.this: Creation complete after 11s [id=ed3f8be9-5ef6-c965-7880-e289674f62b4]
+
+Apply complete! Resources: 4 added, 0 changed, 4 destroyed.
+
+Outputs:
+
+private_ips = {
+  "app01" = "192.168.50.21"
+  "app02" = "192.168.50.22"
+  "db01" = "192.168.50.31"
+  "db02" = "192.168.50.32"
+  "lb01" = "192.168.50.11"
+  "lb02" = "192.168.50.12"
+}
+profiles = {
+  "db_primary" = "db01"
+  "egress_lockdown" = false
+  "entry_mode" = "vip"
+  "ha_profile" = "tuned"
+  "perf_profile" = "tuned"
+}
+prometheus_tunnel = "ssh -N -L 9090:127.0.0.1:9090 -p 2222 ubuntu@<PUBLIC_IP>"
+public_ip = "<PUBLIC_IP>"
+service_url = "http://<PUBLIC_IP>/"
+ssh = {
+  "app01" = "ssh -p 2211 ubuntu@<PUBLIC_IP>"
+  "app02" = "ssh -p 2212 ubuntu@<PUBLIC_IP>"
+  "db01" = "ssh -p 2221 ubuntu@<PUBLIC_IP>"
+  "db02" = "ssh -p 2222 ubuntu@<PUBLIC_IP>"
+  "lb01" = "ssh -p 2201 ubuntu@<PUBLIC_IP>"
+  "lb02" = "ssh -p 2202 ubuntu@<PUBLIC_IP>"
+}
+ssh_ports = {
+  "app01" = 2211
+  "app02" = 2212
+  "db01" = 2221
+  "db02" = 2222
+  "lb01" = 2201
+  "lb02" = 2202
+}
+vip = "192.168.50.10"

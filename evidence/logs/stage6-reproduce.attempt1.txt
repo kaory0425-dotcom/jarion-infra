@@ -1,0 +1,37 @@
+﻿[2026-12-12 20:25:05] === stage 6 start ===
+[2026-12-12 20:25:11] result files copied: 46
+[2026-12-12 20:25:11] terraform destroy
+              - PROXY_NEXT_UPSTREAM       = "error timeout http_502 http_503 http_504"
+              - PROXY_NEXT_UPSTREAM       = "error timeout http_502 http_503 http_504"
+Destroy complete! Resources: 21 destroyed.
+[2026-12-12 20:25:49] destroy took 38 seconds
+[2026-12-12 20:25:49] terraform plan (reproduce-from-scratch): db_primary=db01 egress_lockdown=false ha_profile=tuned perf_profile=tuned 
+  # data.cloudstack_ipaddress.public will be read during apply
+  # cloudstack_egress_firewall.main will be created
+  # cloudstack_firewall.main will be created
+  # cloudstack_instance.node["app01"] will be created
+  # cloudstack_instance.node["app02"] will be created
+  # cloudstack_instance.node["db01"] will be created
+  # cloudstack_instance.node["db02"] will be created
+  # cloudstack_instance.node["lb01"] will be created
+  # cloudstack_instance.node["lb02"] will be created
+  # cloudstack_network.main will be created
+  # cloudstack_port_forward.main will be created
+  # cloudstack_secondary_ipaddress.vip[0] will be created
+  # random_password.db_app will be created
+  # random_password.db_repl will be created
+  # random_password.redis will be created
+  # random_password.vrrp will be created
+  # module.config_app["app01"].terraform_data.this will be created
+  # module.config_app["app02"].terraform_data.this will be created
+  # module.config_db_primary.terraform_data.this will be created
+  # module.config_db_standby.terraform_data.this will be created
+  # module.config_lb["lb01"].terraform_data.this will be created
+              + PROXY_NEXT_UPSTREAM       = "error timeout http_502 http_503 http_504"
+  # module.config_lb["lb02"].terraform_data.this will be created
+              + PROXY_NEXT_UPSTREAM       = "error timeout http_502 http_503 http_504"
+Plan: 21 to add, 0 to change, 0 to destroy.
+[2026-12-12 20:25:50] terraform apply (reproduce-from-scratch)
+Error: 1 error occurred:
+	* Undefined error: {"errorcode":530,"errortext":"Failed to create firewall rule"}
+[2026-12-12 20:27:11] ERROR: apply failed. Stop here and send evidence\logs\apply-reproduce-from-scratch.txt

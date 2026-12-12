@@ -1,0 +1,202 @@
+﻿[2026-12-12 19:30:45] === S1 start ===
+[2026-12-12 19:45:38] terraform plan (s1-before-ha-baseline): db_primary=db01 egress_lockdown=false ha_profile=baseline perf_profile=tuned 
+  # module.config_lb["lb01"].terraform_data.this must be replaced
+      ~ id               = "ed3f8be9-5ef6-c965-7880-e289674f62b4" -> (known after apply)
+              ~ HA_TRACK_NGINX            = "true" -> "false"
+              ~ PROXY_CONNECT_TIMEOUT     = "1s" -> "60s"
+              ~ PROXY_NEXT_UPSTREAM       = "error timeout http_502 http_503 http_504" -> "error timeout"
+              ~ PROXY_NEXT_UPSTREAM_TRIES = "2" -> "0"
+              ~ PROXY_READ_TIMEOUT        = "2s" -> "60s"
+              ~ UPSTREAM_FAIL_TIMEOUT     = "60s" -> "10s"
+  # module.config_lb["lb02"].terraform_data.this must be replaced
+      ~ id               = "0bf21e1d-5f5a-5d9a-7946-c3e6d27957d5" -> (known after apply)
+              ~ HA_TRACK_NGINX            = "true" -> "false"
+              ~ PROXY_CONNECT_TIMEOUT     = "1s" -> "60s"
+              ~ PROXY_NEXT_UPSTREAM       = "error timeout http_502 http_503 http_504" -> "error timeout"
+              ~ PROXY_NEXT_UPSTREAM_TRIES = "2" -> "0"
+              ~ PROXY_READ_TIMEOUT        = "2s" -> "60s"
+              ~ UPSTREAM_FAIL_TIMEOUT     = "60s" -> "10s"
+Plan: 2 to add, 0 to change, 2 to destroy.
+      ~ ha_profile      = "tuned" -> "baseline"
+[2026-12-12 19:45:39] terraform apply (s1-before-ha-baseline)
+Apply complete! Resources: 2 added, 0 changed, 2 destroyed.
+[2026-12-12 19:45:51] wait 20s (settle)
+[2026-12-12 19:46:11] --- phase s1-before (VIP holder: lb01, manual recovery: True) ---
+[2026-12-12 19:46:11] db02> bash /tmp/jarion-remote/bg-steady.sh s1-before 50 5m /
+2026-12-12 10:46:13 배경 부하 시작: s1-before (50 RPS, 5m, /)
+[2026-12-12 19:46:12] db02> bash /tmp/jarion-remote/bg-probe.sh s1-before 295 /
+2026-12-12 10:46:14 탐침 시작: s1-before (295초, / )
+[2026-12-12 19:46:12] wait 30s (normal operation)
+[2026-12-12 19:46:42] app01> date '+%F %T.%3N INJECT A: app01 app frozen (SIGSTOP)'; sudo systemctl kill -s STOP jarion-app
+2026-12-12 10:46:44.942 INJECT A: app01 app frozen (SIGSTOP)
+[2026-12-12 19:46:43] wait 45s (observe A)
+[2026-12-12 19:47:28] db02> bash /tmp/jarion-remote/sli.sh 2
+--- SLI, 최근 2분 (2026-12-12 10:47:30) ---
+  가용성(1분 창) 최저 : 100.000%
+  가용성 평균        : nan%
+  앱 p95 지연 최고   : nan ms
+--- 최근 2분 동안 발생한 경보 ---
+   AppDown app01 critical
+[2026-12-12 19:47:29] wait 45s (observe A)
+[2026-12-12 19:48:14] app01> sudo systemctl kill -s CONT jarion-app; date '+%F %T.%3N MANUAL RECOVERY A: app resumed by operator'
+2026-12-12 10:48:16.751 MANUAL RECOVERY A: app resumed by operator
+[2026-12-12 19:48:15] wait 30s (normal operation)
+[2026-12-12 19:48:45] lb01> date '+%F %T.%3N INJECT B: nginx stopped on VIP holder'; sudo systemctl stop nginx
+2026-12-12 10:48:47.545 INJECT B: nginx stopped on VIP holder
+[2026-12-12 19:48:46] wait 60s (observe B)
+[2026-12-12 19:49:46] lb01> sudo systemctl start nginx; date '+%F %T.%3N MANUAL RECOVERY B: nginx started by operator'
+2026-12-12 10:49:48.404 MANUAL RECOVERY B: nginx started by operator
+[2026-12-12 19:49:47] VIP holder now: lb01
+[2026-12-12 19:49:47] wait 100s (until load and probe finish)
+[2026-12-12 19:51:27] db02> bash /tmp/jarion-remote/probe-result.sh s1-before
+--- 탐침 s1-before ---
+10:46:14.139  status=200  정상  served_by=app02
+10:46:44.959  status=0  실패  served_by=
+10:46:53.970  status=200  정상  served_by=app02
+10:46:54.171  status=0  실패  served_by=
+10:46:57.175  status=200  정상  served_by=app02
+10:46:57.576  status=0  실패  served_by=
+10:47:00.581  status=200  정상  served_by=app02
+10:47:00.781  status=0  실패  served_by=
+10:47:06.789  status=200  정상  served_by=app02
+10:47:06.989  status=0  실패  served_by=
+10:47:09.993  status=200  정상  served_by=app02
+10:47:10.394  status=0  실패  served_by=
+10:47:13.399  status=200  정상  served_by=app02
+10:47:13.599  status=0  실패  served_by=
+10:47:19.608  status=200  정상  served_by=app02
+10:47:19.808  status=0  실패  served_by=
+10:47:22.813  status=200  정상  served_by=app02
+10:47:23.013  status=0  실패  served_by=
+10:47:26.018  status=200  정상  served_by=app02
+10:47:26.218  status=0  실패  served_by=
+10:47:32.228  status=200  정상  served_by=app02
+10:47:32.428  status=0  실패  served_by=
+10:47:35.432  status=200  정상  served_by=app02
+10:47:35.632  status=0  실패  served_by=
+10:47:38.637  status=200  정상  served_by=app02
+10:47:38.838  status=0  실패  served_by=
+10:47:44.847  status=200  정상  served_by=app02
+10:47:45.048  status=0  실패  served_by=
+10:47:48.052  status=200  정상  served_by=app02
+10:47:48.252  status=0  실패  served_by=
+10:47:51.258  status=200  정상  served_by=app02
+10:47:51.458  status=0  실패  served_by=
+10:47:57.467  status=200  정상  served_by=app02
+10:47:57.668  status=0  실패  served_by=
+10:48:00.672  status=200  정상  served_by=app02
+10:48:00.872  status=0  실패  served_by=
+10:48:03.877  status=200  정상  served_by=app02
+10:48:04.078  status=0  실패  served_by=
+10:48:10.088  status=200  정상  served_by=app02
+10:48:10.288  status=0  실패  served_by=
+10:48:13.292  status=200  정상  served_by=app02
+10:48:13.492  status=0  실패  served_by=
+10:48:16.497  status=200  정상  served_by=app02
+10:48:47.571  status=0  실패  served_by=
+10:49:48.413  status=200  정상  served_by=app02
+--- 탐침 요약 ---
+전체 요청       : 1062
+실패            : 333
+성공률          : 68.644%
+가장 긴 중단    : 60.8초
+중단 시작 시각  : 10:48:47.571
+1초 넘게 걸린 요청 : 30 / 1062
+[2026-12-12 19:51:28] db02> bash /tmp/jarion-remote/summary.sh steady-s1-before
+--- steady-s1-before-20261212-104613.txt ---
+checks.........................: 65.07% 9745 out of 14974
+dropped_iterations.............: 27     0.089999/s
+errors.........................: 34.92% 5229 out of 14974
+http_req_duration..............: avg=753.75ms min=0s       med=3.43ms  max=5.01s    p(90)=4.99s    p(95)=5s      
+http_reqs......................: 14974  49.912547/s
+time="2026-12-12T10:51:13Z" level=error msg="thresholds on metrics 'errors, http_req_duration' have been crossed"
+종료: 2026-12-12 10:51:13 (k6 종료 코드 99. 0 = 목표 달성, 99 = 목표 미달)
+[2026-12-12 19:51:29] db02> bash /tmp/jarion-remote/sli.sh 6
+--- SLI, 최근 6분 (2026-12-12 10:51:30) ---
+  가용성(1분 창) 최저 : 100.000%
+  가용성 평균        : nan%
+  앱 p95 지연 최고   : nan ms
+--- 최근 6분 동안 발생한 경보 ---
+   AppDown app01 critical
+[2026-12-12 19:51:29] db02> grep -c ',0,' /opt/jarion/tests/results/s1-before.csv; echo '(rows above = failed probe requests)'
+333
+(rows above = failed probe requests)
+[2026-12-12 19:51:29] terraform plan (s1-after-ha-tuned): db_primary=db01 egress_lockdown=false ha_profile=tuned perf_profile=tuned 
+  # module.config_lb["lb01"].terraform_data.this must be replaced
+      ~ id               = "4bbe8f2b-66f1-9980-e02a-724d9ed21463" -> (known after apply)
+              ~ HA_TRACK_NGINX            = "false" -> "true"
+              ~ PROXY_CONNECT_TIMEOUT     = "60s" -> "1s"
+              ~ PROXY_NEXT_UPSTREAM       = "error timeout" -> "error timeout http_502 http_503 http_504"
+              ~ PROXY_NEXT_UPSTREAM_TRIES = "0" -> "2"
+              ~ PROXY_READ_TIMEOUT        = "60s" -> "2s"
+              ~ UPSTREAM_FAIL_TIMEOUT     = "10s" -> "60s"
+  # module.config_lb["lb02"].terraform_data.this must be replaced
+      ~ id               = "657c6058-5b78-c00f-d83f-4e241e219e39" -> (known after apply)
+              ~ HA_TRACK_NGINX            = "false" -> "true"
+              ~ PROXY_CONNECT_TIMEOUT     = "60s" -> "1s"
+              ~ PROXY_NEXT_UPSTREAM       = "error timeout" -> "error timeout http_502 http_503 http_504"
+              ~ PROXY_NEXT_UPSTREAM_TRIES = "0" -> "2"
+              ~ PROXY_READ_TIMEOUT        = "60s" -> "2s"
+              ~ UPSTREAM_FAIL_TIMEOUT     = "10s" -> "60s"
+Plan: 2 to add, 0 to change, 2 to destroy.
+      ~ ha_profile      = "baseline" -> "tuned"
+[2026-12-12 19:51:31] terraform apply (s1-after-ha-tuned)
+Apply complete! Resources: 2 added, 0 changed, 2 destroyed.
+[2026-12-12 19:51:42] wait 75s (settle (app01 back in rotation))
+[2026-12-12 19:52:58] --- phase s1-after (VIP holder: lb01, manual recovery: False) ---
+[2026-12-12 19:52:58] db02> bash /tmp/jarion-remote/bg-steady.sh s1-after 50 5m /
+2026-12-12 10:53:00 배경 부하 시작: s1-after (50 RPS, 5m, /)
+[2026-12-12 19:52:59] db02> bash /tmp/jarion-remote/bg-probe.sh s1-after 295 /
+2026-12-12 10:53:00 탐침 시작: s1-after (295초, / )
+[2026-12-12 19:52:59] wait 30s (normal operation)
+[2026-12-12 19:53:29] app01> date '+%F %T.%3N INJECT A: app01 app frozen (SIGSTOP)'; sudo systemctl kill -s STOP jarion-app
+2026-12-12 10:53:31.560 INJECT A: app01 app frozen (SIGSTOP)
+[2026-12-12 19:53:30] wait 45s (observe A)
+[2026-12-12 19:54:15] db02> bash /tmp/jarion-remote/sli.sh 2
+--- SLI, 최근 2분 (2026-12-12 10:54:17) ---
+  가용성(1분 창) 최저 : 100.000%
+  가용성 평균        : nan%
+  앱 p95 지연 최고   : nan ms
+--- 최근 2분 동안 발생한 경보 ---
+   AppDown app01 critical
+[2026-12-12 19:54:16] wait 45s (observe A)
+[2026-12-12 19:55:01] app01> sudo systemctl kill -s CONT jarion-app; date '+%F %T.%3N cleanup A: app resumed (service had already recovered by itself)'
+2026-12-12 10:55:03.209 cleanup A: app resumed (service had already recovered by itself)
+[2026-12-12 19:55:01] wait 30s (normal operation)
+[2026-12-12 19:55:31] lb01> date '+%F %T.%3N INJECT B: nginx stopped on VIP holder'; sudo systemctl stop nginx
+2026-12-12 10:55:34.026 INJECT B: nginx stopped on VIP holder
+[2026-12-12 19:55:32] wait 60s (observe B)
+[2026-12-12 19:56:32] lb01> sudo systemctl start nginx; date '+%F %T.%3N cleanup B: nginx started (VIP had already moved)'
+2026-12-12 10:56:34.943 cleanup B: nginx started (VIP had already moved)
+[2026-12-12 19:56:34] VIP holder now: lb02
+[2026-12-12 19:56:34] wait 100s (until load and probe finish)
+[2026-12-12 19:58:14] db02> bash /tmp/jarion-remote/probe-result.sh s1-after
+--- 탐침 s1-after ---
+10:53:00.834  status=200  정상  served_by=app02
+10:55:34.138  status=0  실패  served_by=
+10:55:35.139  status=200  정상  served_by=app02
+--- 탐침 요약 ---
+전체 요청       : 1461
+실패            : 5
+성공률          : 99.658%
+가장 긴 중단    : 1.0초
+중단 시작 시각  : 10:55:34.138
+1초 넘게 걸린 요청 : 2 / 1461
+[2026-12-12 19:58:16] db02> bash /tmp/jarion-remote/summary.sh steady-s1-after
+--- steady-s1-after-20261212-105300.txt ---
+checks.........................: 99.65% 14949 out of 15001
+errors.........................: 0.34%  52 out of 15001
+http_req_duration..............: avg=10.33ms min=0s     med=3.45ms  max=2s       p(90)=3.63ms  p(95)=3.69ms 
+http_reqs......................: 15001  50.002497/s
+종료: 2026-12-12 10:58:00 (k6 종료 코드 99. 0 = 목표 달성, 99 = 목표 미달)
+[2026-12-12 19:58:16] db02> bash /tmp/jarion-remote/sli.sh 6
+--- SLI, 최근 6분 (2026-12-12 10:58:18) ---
+  가용성(1분 창) 최저 : 100.000%
+  가용성 평균        : nan%
+  앱 p95 지연 최고   : nan ms
+--- 최근 6분 동안 발생한 경보 ---
+   AppDown app01 critical
+[2026-12-12 19:58:17] db02> grep -c ',0,' /opt/jarion/tests/results/s1-after.csv; echo '(rows above = failed probe requests)'
+5
+(rows above = failed probe requests)
+[2026-12-12 19:58:17] === S1 done. Log: C:\Users\hesti\OneDrive\바탕 화면\학번_이름_최종과제\evidence\logs\s1-outage.txt ===

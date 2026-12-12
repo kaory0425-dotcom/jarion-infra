@@ -1,0 +1,677 @@
+﻿data.cloudstack_zone.this: Reading...
+data.cloudstack_template.ubuntu: Reading...
+data.cloudstack_service_offering.by_name["Small"]: Reading...
+random_password.redis: Refreshing state... [id=none]
+random_password.vrrp: Refreshing state... [id=none]
+random_password.db_repl: Refreshing state... [id=none]
+random_password.db_app: Refreshing state... [id=none]
+data.cloudstack_zone.this: Read complete after 0s [id=7b9de49f-6879-4b4e-8c0c-13f7ff0a86d4]
+cloudstack_network.main: Refreshing state... [id=f3f7ea6a-4c56-4770-9838-4c89b68efdf7]
+data.cloudstack_service_offering.by_name["Small"]: Read complete after 0s [id=aef579fb-925b-4ef3-afa4-1aa72a3903ba]
+cloudstack_egress_firewall.main: Refreshing state... [id=f3f7ea6a-4c56-4770-9838-4c89b68efdf7]
+data.cloudstack_template.ubuntu: Read complete after 0s [id=5e526193-3f7d-4929-bf6b-bc3360f2a3d8]
+cloudstack_instance.node["app02"]: Refreshing state... [id=cf8592df-86ac-472f-8703-64bde094eb49]
+cloudstack_instance.node["db02"]: Refreshing state... [id=41d64d62-b993-48ef-a2a4-723ac3d47f11]
+cloudstack_instance.node["app01"]: Refreshing state... [id=1b2f9073-00cd-4f06-b33d-f583350a7e3d]
+cloudstack_instance.node["lb02"]: Refreshing state... [id=96e13621-1a44-47df-8e59-205cc9eec29f]
+cloudstack_instance.node["lb01"]: Refreshing state... [id=e9bd247d-a45b-4196-baba-63c0cb212834]
+cloudstack_instance.node["db01"]: Refreshing state... [id=72e9faeb-ce4e-4bc5-898e-86d62756935f]
+cloudstack_secondary_ipaddress.vip[0]: Refreshing state... [id=61af42e2-4e09-4013-85f7-40699750db65]
+data.cloudstack_ipaddress.public: Reading...
+data.cloudstack_ipaddress.public: Read complete after 0s [id=15bdd11e-a796-4e95-948d-2a526e511428]
+cloudstack_firewall.main: Refreshing state... [id=15bdd11e-a796-4e95-948d-2a526e511428]
+cloudstack_port_forward.main: Refreshing state... [id=15bdd11e-a796-4e95-948d-2a526e511428]
+module.config_db_primary.terraform_data.this: Refreshing state... [id=bdd26958-9be8-01d4-8ae5-b91f68c93727]
+module.config_db_standby.terraform_data.this: Refreshing state... [id=c57a59c3-c197-0558-534c-ab0b3da314c7]
+module.config_app["app02"].terraform_data.this: Refreshing state... [id=2b4602ea-42d0-9d9f-59ac-78907b1a7a6b]
+module.config_app["app01"].terraform_data.this: Refreshing state... [id=b388091d-7a5f-9dfd-e90d-bc1a2dc9768c]
+module.config_lb["lb02"].terraform_data.this: Refreshing state... [id=b7a63145-5762-0d8b-1f0d-deef3bb0390d]
+module.config_lb["lb01"].terraform_data.this: Refreshing state... [id=dff80aa2-777c-e9d1-d6e4-a8afbf52593b]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # cloudstack_egress_firewall.main will be destroyed
+  - resource "cloudstack_egress_firewall" "main" {
+      - id          = "f3f7ea6a-4c56-4770-9838-4c89b68efdf7" -> null
+      - managed     = false -> null
+      - network_id  = "f3f7ea6a-4c56-4770-9838-4c89b68efdf7" -> null
+      - parallelism = 2 -> null
+
+      - rule {
+          - cidr_list = [
+              - "192.168.50.0/24",
+            ] -> null
+          - icmp_code = 0 -> null
+          - icmp_type = 0 -> null
+          - ports     = [
+              - "123",
+              - "53",
+            ] -> null
+          - protocol  = "udp" -> null
+          - uuids     = {
+              - "123" = "93e19398-b3be-4c48-9983-dde87409b66b"
+              - "53"  = "9d3adb9b-91e6-43fb-b902-4c2c78790177"
+            } -> null
+        }
+    }
+
+  # cloudstack_firewall.main will be destroyed
+  - resource "cloudstack_firewall" "main" {
+      - id            = "15bdd11e-a796-4e95-948d-2a526e511428" -> null
+      - ip_address_id = "15bdd11e-a796-4e95-948d-2a526e511428" -> null
+      - managed       = false -> null
+      - parallelism   = 2 -> null
+
+      - rule {
+          - cidr_list = [
+              - "0.0.0.0/0",
+            ] -> null
+          - icmp_code = 0 -> null
+          - icmp_type = 0 -> null
+          - ports     = [
+              - "80",
+            ] -> null
+          - protocol  = "tcp" -> null
+          - uuids     = {
+              - "80" = "8a13cd79-8cd2-466c-b2a4-0ed38624efe2"
+            } -> null
+        }
+      - rule {
+          - cidr_list = [
+              - "10.0.0.10/32",
+            ] -> null
+          - icmp_code = 0 -> null
+          - icmp_type = 0 -> null
+          - ports     = [
+              - "2201",
+              - "2202",
+              - "2211",
+              - "2212",
+              - "2221",
+              - "2222",
+            ] -> null
+          - protocol  = "tcp" -> null
+          - uuids     = {
+              - "2201" = "6192a828-d870-4be4-b925-d7adfa0f4749"
+              - "2202" = "b2ea3443-3b41-4dc6-ac6a-df21e6821807"
+              - "2211" = "a988c461-9bc6-49f9-879a-fade72fdad6a"
+              - "2212" = "cbdc5838-9731-49b5-ae9b-c2234bb8383d"
+              - "2221" = "c1312b16-1772-47ad-b0f1-1b834aa841e4"
+              - "2222" = "a8cb79c4-690c-46f9-9f2d-db7619f27d5c"
+            } -> null
+        }
+    }
+
+  # cloudstack_instance.node["app01"] will be destroyed
+  - resource "cloudstack_instance" "node" {
+      - display_name     = "app01-32210577" -> null
+      - expunge          = true -> null
+      - id               = "1b2f9073-00cd-4f06-b33d-f583350a7e3d" -> null
+      - ip_address       = "192.168.50.21" -> null
+      - name             = "app01-32210577" -> null
+      - network_id       = "f3f7ea6a-4c56-4770-9838-4c89b68efdf7" -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "aef579fb-925b-4ef3-afa4-1aa72a3903ba" -> null
+      - start_vm         = true -> null
+      - tags             = {
+          - "owner"   = "32210577"
+          - "project" = "jarion"
+          - "role"    = "app"
+        } -> null
+      - template         = "5e526193-3f7d-4929-bf6b-bc3360f2a3d8" -> null
+      - uefi             = false -> null
+      - user_data        = "8e34113bed07d735114930f6bbfde5e7036e6ae2" -> null
+      - zone             = "DKU" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.node["app02"] will be destroyed
+  - resource "cloudstack_instance" "node" {
+      - display_name     = "app02-32210577" -> null
+      - expunge          = true -> null
+      - id               = "cf8592df-86ac-472f-8703-64bde094eb49" -> null
+      - ip_address       = "192.168.50.22" -> null
+      - name             = "app02-32210577" -> null
+      - network_id       = "f3f7ea6a-4c56-4770-9838-4c89b68efdf7" -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "aef579fb-925b-4ef3-afa4-1aa72a3903ba" -> null
+      - start_vm         = true -> null
+      - tags             = {
+          - "owner"   = "32210577"
+          - "project" = "jarion"
+          - "role"    = "app"
+        } -> null
+      - template         = "5e526193-3f7d-4929-bf6b-bc3360f2a3d8" -> null
+      - uefi             = false -> null
+      - user_data        = "e0d129c9bc587863bb7c7a6db328fa1e781fddfb" -> null
+      - zone             = "DKU" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.node["db01"] will be destroyed
+  - resource "cloudstack_instance" "node" {
+      - display_name     = "db01-32210577" -> null
+      - expunge          = true -> null
+      - id               = "72e9faeb-ce4e-4bc5-898e-86d62756935f" -> null
+      - ip_address       = "192.168.50.31" -> null
+      - name             = "db01-32210577" -> null
+      - network_id       = "f3f7ea6a-4c56-4770-9838-4c89b68efdf7" -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "aef579fb-925b-4ef3-afa4-1aa72a3903ba" -> null
+      - start_vm         = true -> null
+      - tags             = {
+          - "owner"   = "32210577"
+          - "project" = "jarion"
+          - "role"    = "db"
+        } -> null
+      - template         = "5e526193-3f7d-4929-bf6b-bc3360f2a3d8" -> null
+      - uefi             = false -> null
+      - user_data        = "1f797b26b54e1f9105e2f8d06c6a147ece2018cc" -> null
+      - zone             = "DKU" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.node["db02"] will be destroyed
+  - resource "cloudstack_instance" "node" {
+      - display_name     = "db02-32210577" -> null
+      - expunge          = true -> null
+      - id               = "41d64d62-b993-48ef-a2a4-723ac3d47f11" -> null
+      - ip_address       = "192.168.50.32" -> null
+      - name             = "db02-32210577" -> null
+      - network_id       = "f3f7ea6a-4c56-4770-9838-4c89b68efdf7" -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "aef579fb-925b-4ef3-afa4-1aa72a3903ba" -> null
+      - start_vm         = true -> null
+      - tags             = {
+          - "owner"   = "32210577"
+          - "project" = "jarion"
+          - "role"    = "db"
+        } -> null
+      - template         = "5e526193-3f7d-4929-bf6b-bc3360f2a3d8" -> null
+      - uefi             = false -> null
+      - user_data        = "06ccd05bad78220d2e8c69b23368d0ac9bde94b6" -> null
+      - zone             = "DKU" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.node["lb01"] will be destroyed
+  - resource "cloudstack_instance" "node" {
+      - display_name     = "lb01-32210577" -> null
+      - expunge          = true -> null
+      - id               = "e9bd247d-a45b-4196-baba-63c0cb212834" -> null
+      - ip_address       = "192.168.50.11" -> null
+      - name             = "lb01-32210577" -> null
+      - network_id       = "f3f7ea6a-4c56-4770-9838-4c89b68efdf7" -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "aef579fb-925b-4ef3-afa4-1aa72a3903ba" -> null
+      - start_vm         = true -> null
+      - tags             = {
+          - "owner"   = "32210577"
+          - "project" = "jarion"
+          - "role"    = "lb"
+        } -> null
+      - template         = "5e526193-3f7d-4929-bf6b-bc3360f2a3d8" -> null
+      - uefi             = false -> null
+      - user_data        = "c16f8835e12bd57624495a79ead3194c19ef3cd1" -> null
+      - zone             = "DKU" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.node["lb02"] will be destroyed
+  - resource "cloudstack_instance" "node" {
+      - display_name     = "lb02-32210577" -> null
+      - expunge          = true -> null
+      - id               = "96e13621-1a44-47df-8e59-205cc9eec29f" -> null
+      - ip_address       = "192.168.50.12" -> null
+      - name             = "lb02-32210577" -> null
+      - network_id       = "f3f7ea6a-4c56-4770-9838-4c89b68efdf7" -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "aef579fb-925b-4ef3-afa4-1aa72a3903ba" -> null
+      - start_vm         = true -> null
+      - tags             = {
+          - "owner"   = "32210577"
+          - "project" = "jarion"
+          - "role"    = "lb"
+        } -> null
+      - template         = "5e526193-3f7d-4929-bf6b-bc3360f2a3d8" -> null
+      - uefi             = false -> null
+      - user_data        = "97373a85d613412117bde2958c479967204f8e83" -> null
+      - zone             = "DKU" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_network.main will be destroyed
+  - resource "cloudstack_network" "main" {
+      - acl_id           = "none" -> null
+      - cidr             = "192.168.50.0/24" -> null
+      - display_text     = "JariOn service network (Terraform)" -> null
+      - gateway          = "192.168.50.1" -> null
+      - id               = "f3f7ea6a-4c56-4770-9838-4c89b68efdf7" -> null
+      - name             = "jarion-32210577-net" -> null
+      - network_domain   = "cs7bdku.kloud.internal" -> null
+      - network_offering = "DefaultIsolatedNetworkOfferingWithSourceNatService" -> null
+      - tags             = {
+          - "owner"   = "32210577"
+          - "project" = "jarion"
+        } -> null
+      - zone             = "DKU" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_port_forward.main will be destroyed
+  - resource "cloudstack_port_forward" "main" {
+      - id            = "15bdd11e-a796-4e95-948d-2a526e511428" -> null
+      - ip_address_id = "15bdd11e-a796-4e95-948d-2a526e511428" -> null
+      - managed       = false -> null
+
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2201 -> null
+          - uuid               = "a9d0c567-e935-4a91-b255-a40b07ab3040" -> null
+          - virtual_machine_id = "e9bd247d-a45b-4196-baba-63c0cb212834" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2202 -> null
+          - uuid               = "1ecf2f6c-16a3-4b53-acfd-288247cb4b45" -> null
+          - virtual_machine_id = "96e13621-1a44-47df-8e59-205cc9eec29f" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2211 -> null
+          - uuid               = "76c4daea-cfb5-4294-b0c7-05a329f82cd2" -> null
+          - virtual_machine_id = "1b2f9073-00cd-4f06-b33d-f583350a7e3d" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2212 -> null
+          - uuid               = "b6662cc4-bc67-4434-980e-7ed2a2142e9d" -> null
+          - virtual_machine_id = "cf8592df-86ac-472f-8703-64bde094eb49" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2221 -> null
+          - uuid               = "1cdd1743-9e08-46c1-890d-b3b9ace7b209" -> null
+          - virtual_machine_id = "72e9faeb-ce4e-4bc5-898e-86d62756935f" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2222 -> null
+          - uuid               = "10d502bc-9213-4d9f-a2d9-a7b022a3ccc9" -> null
+          - virtual_machine_id = "41d64d62-b993-48ef-a2a4-723ac3d47f11" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 80 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 80 -> null
+          - uuid               = "f2316536-e55c-49c4-807c-4fb466a76fb9" -> null
+          - virtual_machine_id = "e9bd247d-a45b-4196-baba-63c0cb212834" -> null
+          - vm_guest_ip        = "192.168.50.10" -> null
+        }
+    }
+
+  # cloudstack_secondary_ipaddress.vip[0] will be destroyed
+  - resource "cloudstack_secondary_ipaddress" "vip" {
+      - id                 = "61af42e2-4e09-4013-85f7-40699750db65" -> null
+      - ip_address         = "192.168.50.10" -> null
+      - nic_id             = "c4a7f03e-9b84-43b7-854e-210b538a8af9" -> null
+      - virtual_machine_id = "e9bd247d-a45b-4196-baba-63c0cb212834" -> null
+    }
+
+  # random_password.db_app will be destroyed
+  - resource "random_password" "db_app" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 24 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # random_password.db_repl will be destroyed
+  - resource "random_password" "db_repl" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 24 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # random_password.redis will be destroyed
+  - resource "random_password" "redis" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 24 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # random_password.vrrp will be destroyed
+  - resource "random_password" "vrrp" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 8 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # module.config_app["app01"].terraform_data.this will be destroyed
+  - resource "terraform_data" "this" {
+      - id               = "b388091d-7a5f-9dfd-e90d-bc1a2dc9768c" -> null
+      - triggers_replace = {
+          - files_hash   = "6dd4fafd1842b1dd1bd006a60a1a06c5d7bb5ae3f1aab7c4a33801726859102c"
+          - instance_id  = "1b2f9073-00cd-4f06-b33d-f583350a7e3d"
+          - secrets_hash = (sensitive value)
+          - settings     = {
+              - APP_IPS          = "192.168.50.21 192.168.50.22"
+              - CACHE_ENABLED    = "true"
+              - CACHE_TTL        = "2"
+              - DB_IPS           = "192.168.50.31 192.168.50.32"
+              - DB_POOL_MAX      = "8"
+              - GUNICORN_THREADS = "4"
+              - GUNICORN_WORKERS = "3"
+              - HOSTS_BLOCK      = "192.168.50.21 app01;192.168.50.22 app02;192.168.50.31 db01;192.168.50.32 db02;192.168.50.11 lb01;192.168.50.12 lb02"
+              - LB_IPS           = "192.168.50.11 192.168.50.12"
+              - NODE_INDEX       = "0"
+              - NODE_NAME        = "app01"
+              - OPS_IP           = "192.168.50.32"
+              - REDIS_HOST       = "192.168.50.31"
+              - ROLE             = "app"
+              - SELF_IP          = "192.168.50.21"
+              - VIP              = "192.168.50.10"
+            }
+        } -> null
+    }
+
+  # module.config_app["app02"].terraform_data.this will be destroyed
+  - resource "terraform_data" "this" {
+      - id               = "2b4602ea-42d0-9d9f-59ac-78907b1a7a6b" -> null
+      - triggers_replace = {
+          - files_hash   = "6dd4fafd1842b1dd1bd006a60a1a06c5d7bb5ae3f1aab7c4a33801726859102c"
+          - instance_id  = "cf8592df-86ac-472f-8703-64bde094eb49"
+          - secrets_hash = (sensitive value)
+          - settings     = {
+              - APP_IPS          = "192.168.50.21 192.168.50.22"
+              - CACHE_ENABLED    = "true"
+              - CACHE_TTL        = "2"
+              - DB_IPS           = "192.168.50.31 192.168.50.32"
+              - DB_POOL_MAX      = "8"
+              - GUNICORN_THREADS = "4"
+              - GUNICORN_WORKERS = "3"
+              - HOSTS_BLOCK      = "192.168.50.21 app01;192.168.50.22 app02;192.168.50.31 db01;192.168.50.32 db02;192.168.50.11 lb01;192.168.50.12 lb02"
+              - LB_IPS           = "192.168.50.11 192.168.50.12"
+              - NODE_INDEX       = "1"
+              - NODE_NAME        = "app02"
+              - OPS_IP           = "192.168.50.32"
+              - REDIS_HOST       = "192.168.50.31"
+              - ROLE             = "app"
+              - SELF_IP          = "192.168.50.22"
+              - VIP              = "192.168.50.10"
+            }
+        } -> null
+    }
+
+  # module.config_db_primary.terraform_data.this will be destroyed
+  - resource "terraform_data" "this" {
+      - id               = "bdd26958-9be8-01d4-8ae5-b91f68c93727" -> null
+      - triggers_replace = {
+          - files_hash   = "0f0968aaff85b28e61498c63ed78456ab50a284379f45eafc4349f6fbe788476"
+          - instance_id  = "72e9faeb-ce4e-4bc5-898e-86d62756935f"
+          - secrets_hash = (sensitive value)
+          - settings     = {
+              - APP_IPS             = "192.168.50.21 192.168.50.22"
+              - BACKUP_INTERVAL_MIN = "15"
+              - DB_INITIAL_ROLE     = "primary"
+              - DB_IPS              = "192.168.50.31 192.168.50.32"
+              - DB_PEER_IP          = "192.168.50.32"
+              - HOSTS_BLOCK         = "192.168.50.21 app01;192.168.50.22 app02;192.168.50.31 db01;192.168.50.32 db02;192.168.50.11 lb01;192.168.50.12 lb02"
+              - K6_SHA256           = "47a43a8dbb4c1f5d5bd7b8ed6a1b8c83b35546acf989b78400b4e6ce3adaf628"
+              - K6_VERSION          = "0.55.0"
+              - LB_IPS              = "192.168.50.11 192.168.50.12"
+              - NODE_INDEX          = "0"
+              - NODE_NAME           = "db01"
+              - OPS_IP              = "192.168.50.32"
+              - ROLE                = "db"
+              - RUN_OPS             = "false"
+              - RUN_REDIS           = "true"
+              - SELF_IP             = "192.168.50.31"
+              - VIP                 = "192.168.50.10"
+            }
+        } -> null
+    }
+
+  # module.config_db_standby.terraform_data.this will be destroyed
+  - resource "terraform_data" "this" {
+      - id               = "c57a59c3-c197-0558-534c-ab0b3da314c7" -> null
+      - triggers_replace = {
+          - files_hash   = "000e6939dc1989d3025ee4425a50bf03c00966419739223f003366918e3d7113"
+          - instance_id  = "41d64d62-b993-48ef-a2a4-723ac3d47f11"
+          - secrets_hash = (sensitive value)
+          - settings     = {
+              - APP_IPS             = "192.168.50.21 192.168.50.22"
+              - BACKUP_INTERVAL_MIN = "15"
+              - DB_INITIAL_ROLE     = "standby"
+              - DB_IPS              = "192.168.50.31 192.168.50.32"
+              - DB_PEER_IP          = "192.168.50.31"
+              - HOSTS_BLOCK         = "192.168.50.21 app01;192.168.50.22 app02;192.168.50.31 db01;192.168.50.32 db02;192.168.50.11 lb01;192.168.50.12 lb02"
+              - K6_SHA256           = "47a43a8dbb4c1f5d5bd7b8ed6a1b8c83b35546acf989b78400b4e6ce3adaf628"
+              - K6_VERSION          = "0.55.0"
+              - LB_IPS              = "192.168.50.11 192.168.50.12"
+              - NODE_INDEX          = "1"
+              - NODE_NAME           = "db02"
+              - OPS_IP              = "192.168.50.32"
+              - ROLE                = "db"
+              - RUN_OPS             = "true"
+              - RUN_REDIS           = "false"
+              - SELF_IP             = "192.168.50.32"
+              - VIP                 = "192.168.50.10"
+            }
+        } -> null
+    }
+
+  # module.config_lb["lb01"].terraform_data.this will be destroyed
+  - resource "terraform_data" "this" {
+      - id               = "dff80aa2-777c-e9d1-d6e4-a8afbf52593b" -> null
+      - triggers_replace = {
+          - files_hash   = "ab0191835b98be58e2ead2cb685383ce02f9147983679d42006a5dce349d7a50"
+          - instance_id  = "e9bd247d-a45b-4196-baba-63c0cb212834"
+          - secrets_hash = (sensitive value)
+          - settings     = {
+              - APP_IPS                   = "192.168.50.21 192.168.50.22"
+              - DB_IPS                    = "192.168.50.31 192.168.50.32"
+              - HA_TRACK_NGINX            = "true"
+              - HOSTS_BLOCK               = "192.168.50.21 app01;192.168.50.22 app02;192.168.50.31 db01;192.168.50.32 db02;192.168.50.11 lb01;192.168.50.12 lb02"
+              - LB_IPS                    = "192.168.50.11 192.168.50.12"
+              - NGINX_CACHE_TTL           = "1s"
+              - NGINX_CACHE_ZONE          = "jarion"
+              - NODE_INDEX                = "0"
+              - NODE_NAME                 = "lb01"
+              - OPS_IP                    = "192.168.50.32"
+              - PEER_IP                   = "192.168.50.12"
+              - PROXY_CONNECT_TIMEOUT     = "1s"
+              - PROXY_NEXT_UPSTREAM       = "error timeout http_502 http_503 http_504"
+              - PROXY_NEXT_UPSTREAM_TRIES = "2"
+              - PROXY_READ_TIMEOUT        = "2s"
+              - RESERVE_BURST             = "200"
+              - RESERVE_RATE              = "100"
+              - ROLE                      = "lb"
+              - SELF_IP                   = "192.168.50.11"
+              - UPSTREAM_FAIL_TIMEOUT     = "60s"
+              - UPSTREAM_MAX_FAILS        = "1"
+              - VIP                       = "192.168.50.10"
+              - VRRP_PRIORITY             = "110"
+            }
+        } -> null
+    }
+
+  # module.config_lb["lb02"].terraform_data.this will be destroyed
+  - resource "terraform_data" "this" {
+      - id               = "b7a63145-5762-0d8b-1f0d-deef3bb0390d" -> null
+      - triggers_replace = {
+          - files_hash   = "ab0191835b98be58e2ead2cb685383ce02f9147983679d42006a5dce349d7a50"
+          - instance_id  = "96e13621-1a44-47df-8e59-205cc9eec29f"
+          - secrets_hash = (sensitive value)
+          - settings     = {
+              - APP_IPS                   = "192.168.50.21 192.168.50.22"
+              - DB_IPS                    = "192.168.50.31 192.168.50.32"
+              - HA_TRACK_NGINX            = "true"
+              - HOSTS_BLOCK               = "192.168.50.21 app01;192.168.50.22 app02;192.168.50.31 db01;192.168.50.32 db02;192.168.50.11 lb01;192.168.50.12 lb02"
+              - LB_IPS                    = "192.168.50.11 192.168.50.12"
+              - NGINX_CACHE_TTL           = "1s"
+              - NGINX_CACHE_ZONE          = "jarion"
+              - NODE_INDEX                = "1"
+              - NODE_NAME                 = "lb02"
+              - OPS_IP                    = "192.168.50.32"
+              - PEER_IP                   = "192.168.50.11"
+              - PROXY_CONNECT_TIMEOUT     = "1s"
+              - PROXY_NEXT_UPSTREAM       = "error timeout http_502 http_503 http_504"
+              - PROXY_NEXT_UPSTREAM_TRIES = "2"
+              - PROXY_READ_TIMEOUT        = "2s"
+              - RESERVE_BURST             = "200"
+              - RESERVE_RATE              = "100"
+              - ROLE                      = "lb"
+              - SELF_IP                   = "192.168.50.12"
+              - UPSTREAM_FAIL_TIMEOUT     = "60s"
+              - UPSTREAM_MAX_FAILS        = "1"
+              - VIP                       = "192.168.50.10"
+              - VRRP_PRIORITY             = "100"
+            }
+        } -> null
+    }
+
+Plan: 0 to add, 0 to change, 21 to destroy.
+
+Changes to Outputs:
+  - private_ips       = {
+      - app01 = "192.168.50.21"
+      - app02 = "192.168.50.22"
+      - db01  = "192.168.50.31"
+      - db02  = "192.168.50.32"
+      - lb01  = "192.168.50.11"
+      - lb02  = "192.168.50.12"
+    } -> null
+  - profiles          = {
+      - db_primary      = "db01"
+      - egress_lockdown = false
+      - entry_mode      = "vip"
+      - ha_profile      = "tuned"
+      - perf_profile    = "tuned"
+    } -> null
+  - prometheus_tunnel = "ssh -N -L 9090:127.0.0.1:9090 -p 2222 ubuntu@<PUBLIC_IP>" -> null
+  - public_ip         = "<PUBLIC_IP>" -> null
+  - service_url       = "http://<PUBLIC_IP>/" -> null
+  - ssh               = {
+      - app01 = "ssh -p 2211 ubuntu@<PUBLIC_IP>"
+      - app02 = "ssh -p 2212 ubuntu@<PUBLIC_IP>"
+      - db01  = "ssh -p 2221 ubuntu@<PUBLIC_IP>"
+      - db02  = "ssh -p 2222 ubuntu@<PUBLIC_IP>"
+      - lb01  = "ssh -p 2201 ubuntu@<PUBLIC_IP>"
+      - lb02  = "ssh -p 2202 ubuntu@<PUBLIC_IP>"
+    } -> null
+  - ssh_ports         = {
+      - app01 = 2211
+      - app02 = 2212
+      - db01  = 2221
+      - db02  = 2222
+      - lb01  = 2201
+      - lb02  = 2202
+    } -> null
+  - vip               = "192.168.50.10" -> null
+module.config_db_standby.terraform_data.this: Destroying... [id=c57a59c3-c197-0558-534c-ab0b3da314c7]
+module.config_lb["lb01"].terraform_data.this: Destroying... [id=dff80aa2-777c-e9d1-d6e4-a8afbf52593b]
+module.config_lb["lb02"].terraform_data.this: Destroying... [id=b7a63145-5762-0d8b-1f0d-deef3bb0390d]
+module.config_db_standby.terraform_data.this: Destruction complete after 0s
+module.config_lb["lb02"].terraform_data.this: Destruction complete after 0s
+module.config_lb["lb01"].terraform_data.this: Destruction complete after 0s
+module.config_app["app01"].terraform_data.this: Destroying... [id=b388091d-7a5f-9dfd-e90d-bc1a2dc9768c]
+module.config_app["app02"].terraform_data.this: Destroying... [id=2b4602ea-42d0-9d9f-59ac-78907b1a7a6b]
+module.config_app["app01"].terraform_data.this: Destruction complete after 0s
+module.config_app["app02"].terraform_data.this: Destruction complete after 0s
+module.config_db_primary.terraform_data.this: Destroying... [id=bdd26958-9be8-01d4-8ae5-b91f68c93727]
+module.config_db_primary.terraform_data.this: Destruction complete after 0s
+cloudstack_egress_firewall.main: Destroying... [id=f3f7ea6a-4c56-4770-9838-4c89b68efdf7]
+cloudstack_firewall.main: Destroying... [id=15bdd11e-a796-4e95-948d-2a526e511428]
+random_password.redis: Destroying... [id=none]
+random_password.db_app: Destroying... [id=none]
+random_password.vrrp: Destroying... [id=none]
+random_password.db_repl: Destroying... [id=none]
+cloudstack_port_forward.main: Destroying... [id=15bdd11e-a796-4e95-948d-2a526e511428]
+random_password.db_app: Destruction complete after 0s
+random_password.db_repl: Destruction complete after 0s
+random_password.redis: Destruction complete after 0s
+random_password.vrrp: Destruction complete after 0s
+cloudstack_port_forward.main: Destruction complete after 9s
+cloudstack_secondary_ipaddress.vip[0]: Destroying... [id=61af42e2-4e09-4013-85f7-40699750db65]
+cloudstack_secondary_ipaddress.vip[0]: Destruction complete after 0s
+cloudstack_egress_firewall.main: Destruction complete after 10s
+cloudstack_firewall.main: Still destroying... [id=15bdd11e-a796-4e95-948d-2a526e511428, 00m10s elapsed]
+cloudstack_firewall.main: Destruction complete after 14s
+cloudstack_instance.node["lb01"]: Destroying... [id=e9bd247d-a45b-4196-baba-63c0cb212834]
+cloudstack_instance.node["app01"]: Destroying... [id=1b2f9073-00cd-4f06-b33d-f583350a7e3d]
+cloudstack_instance.node["db01"]: Destroying... [id=72e9faeb-ce4e-4bc5-898e-86d62756935f]
+cloudstack_instance.node["app02"]: Destroying... [id=cf8592df-86ac-472f-8703-64bde094eb49]
+cloudstack_instance.node["lb02"]: Destroying... [id=96e13621-1a44-47df-8e59-205cc9eec29f]
+cloudstack_instance.node["db02"]: Destroying... [id=41d64d62-b993-48ef-a2a4-723ac3d47f11]
+cloudstack_instance.node["lb01"]: Still destroying... [id=e9bd247d-a45b-4196-baba-63c0cb212834, 00m10s elapsed]
+cloudstack_instance.node["lb02"]: Still destroying... [id=96e13621-1a44-47df-8e59-205cc9eec29f, 00m10s elapsed]
+cloudstack_instance.node["db01"]: Still destroying... [id=72e9faeb-ce4e-4bc5-898e-86d62756935f, 00m10s elapsed]
+cloudstack_instance.node["app02"]: Still destroying... [id=cf8592df-86ac-472f-8703-64bde094eb49, 00m10s elapsed]
+cloudstack_instance.node["app01"]: Still destroying... [id=1b2f9073-00cd-4f06-b33d-f583350a7e3d, 00m10s elapsed]
+cloudstack_instance.node["db02"]: Still destroying... [id=41d64d62-b993-48ef-a2a4-723ac3d47f11, 00m10s elapsed]
+cloudstack_instance.node["db01"]: Destruction complete after 10s
+cloudstack_instance.node["lb01"]: Destruction complete after 15s
+cloudstack_instance.node["app01"]: Destruction complete after 15s
+cloudstack_instance.node["db02"]: Destruction complete after 15s
+cloudstack_instance.node["lb02"]: Destruction complete after 15s
+cloudstack_instance.node["app02"]: Destruction complete after 15s
+cloudstack_network.main: Destroying... [id=f3f7ea6a-4c56-4770-9838-4c89b68efdf7]
+cloudstack_network.main: Destruction complete after 7s
+
+Destroy complete! Resources: 21 destroyed.

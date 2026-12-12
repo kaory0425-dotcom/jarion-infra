@@ -1,0 +1,42 @@
+﻿cloudstack_egress_firewall.main: Modifying... [id=f3f7ea6a-4c56-4770-9838-4c89b68efdf7]
+cloudstack_egress_firewall.main: Modifications complete after 3s [id=f3f7ea6a-4c56-4770-9838-4c89b68efdf7]
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+private_ips = {
+  "app01" = "192.168.50.21"
+  "app02" = "192.168.50.22"
+  "db01" = "192.168.50.31"
+  "db02" = "192.168.50.32"
+  "lb01" = "192.168.50.11"
+  "lb02" = "192.168.50.12"
+}
+profiles = {
+  "db_primary" = "db01"
+  "egress_lockdown" = true
+  "entry_mode" = "vip"
+  "ha_profile" = "tuned"
+  "perf_profile" = "tuned"
+}
+prometheus_tunnel = "ssh -N -L 9090:127.0.0.1:9090 -p 2222 ubuntu@<PUBLIC_IP>"
+public_ip = "<PUBLIC_IP>"
+service_url = "http://<PUBLIC_IP>/"
+ssh = {
+  "app01" = "ssh -p 2211 ubuntu@<PUBLIC_IP>"
+  "app02" = "ssh -p 2212 ubuntu@<PUBLIC_IP>"
+  "db01" = "ssh -p 2221 ubuntu@<PUBLIC_IP>"
+  "db02" = "ssh -p 2222 ubuntu@<PUBLIC_IP>"
+  "lb01" = "ssh -p 2201 ubuntu@<PUBLIC_IP>"
+  "lb02" = "ssh -p 2202 ubuntu@<PUBLIC_IP>"
+}
+ssh_ports = {
+  "app01" = 2211
+  "app02" = 2212
+  "db01" = 2221
+  "db02" = 2222
+  "lb01" = 2201
+  "lb02" = 2202
+}
+vip = "192.168.50.10"

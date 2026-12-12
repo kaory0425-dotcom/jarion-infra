@@ -1,0 +1,175 @@
+﻿[2026-12-12 18:36:33] === stage 3 start (public ip <PUBLIC_IP>) ===
+[2026-12-12 18:36:35] db02> bash /tmp/jarion-remote/summary.sh read-ramp-baseline
+--- read-ramp-baseline-2000-20261212-092359.txt ---
+checks.........................: 100.00% 212996 out of 212996
+dropped_iterations.............: 0       0/s
+errors.........................: 0.00%   0 out of 212996
+http_req_duration..............: avg=12.56ms min=774.96µs med=8.78ms max=136.13ms p(90)=25.96ms p(95)=37.73ms
+http_reqs......................: 212996  1182.980462/s
+종료: 2026-12-12 09:27:00 (k6 종료 코드 0. 0 = 목표 달성, 99 = 목표 미달)
+[2026-12-12 18:36:36] db02> bash /tmp/jarion-remote/summary.sh read-ramp-baseline-2000
+--- read-ramp-baseline-2000-20261212-092359.txt ---
+checks.........................: 100.00% 212996 out of 212996
+dropped_iterations.............: 0       0/s
+errors.........................: 0.00%   0 out of 212996
+http_req_duration..............: avg=12.56ms min=774.96µs med=8.78ms max=136.13ms p(90)=25.96ms p(95)=37.73ms
+http_reqs......................: 212996  1182.980462/s
+종료: 2026-12-12 09:27:00 (k6 종료 코드 0. 0 = 목표 달성, 99 = 목표 미달)
+[2026-12-12 18:36:36] db02> bash /tmp/jarion-remote/summary.sh open-rush-baseline
+--- open-rush-baseline-20261212-091757.txt ---
+checks.........................: 100.00% 24608 out of 24608
+errors.........................: 0.00%   0 out of 24608
+http_req_duration..............: avg=6.76ms  min=1.26ms med=4.12ms  max=548.02ms p(90)=6.18ms  p(95)=10.11ms
+{ name:read }................: avg=6.4ms   min=1.26ms med=4.01ms  max=453.26ms p(90)=5.85ms  p(95)=9.58ms 
+{ name:reserve }.............: avg=8.92ms  min=1.63ms med=5.11ms  max=548.02ms p(90)=7.5ms   p(95)=21.04ms
+http_reqs......................: 24608   307.590428/s
+reserved_ok....................: 500     6.249806/s
+reserved_sold_out..............: 3009    37.61133/s
+종료: 2026-12-12 09:19:17 (k6 종료 코드 0. 0 = 목표 달성, 99 = 목표 미달)
+[2026-12-12 18:36:37] db02> bash /tmp/jarion-remote/perf.sh baseline rest
+
+######## read-ramp / baseline-4000 / -e PEAK=4000 -e STEP=20s ########
+--- read-ramp-baseline-4000-20261212-093638.txt ---
+checks.........................: 76.00% 209512 out of 275652
+dropped_iterations.............: 8340   69.396519/s
+errors.........................: 23.99% 66140 out of 275652
+http_req_duration..............: avg=80.1ms   min=0s       med=33.11ms  max=585.94ms p(90)=224.29ms p(95)=284.81ms
+http_reqs......................: 275652 2293.67975/s
+time="2026-12-12T09:38:38Z" level=error msg="thresholds on metrics 'dropped_iterations, errors' have been crossed"
+종료: 2026-12-12 09:38:38 (k6 종료 코드 99. 0 = 목표 달성, 99 = 목표 미달)
+--- 서버별 최고 CPU 사용률, 최근 3분 (2026-12-12 09:38:39) ---
+  app01: 72.2%
+  app02: 74.5%
+  db01: 63.9%
+  db02: 84.4%
+  lb01: 2.3%
+  lb02: 28.3%
+[2026-12-12 18:38:57] terraform plan (perf-tuned): perf_profile=tuned 
+  # module.config_app["app01"].terraform_data.this must be replaced
+      ~ id               = "9fa8e673-b3a0-db5d-ecc3-36bffd011380" -> (known after apply)
+              ~ CACHE_ENABLED    = "false" -> "true"
+              ~ GUNICORN_THREADS = "2" -> "4"
+              ~ GUNICORN_WORKERS = "2" -> "3"
+  # module.config_app["app02"].terraform_data.this must be replaced
+      ~ id               = "40aef728-78b3-fe1c-ff78-c605aa7dbabd" -> (known after apply)
+              ~ CACHE_ENABLED    = "false" -> "true"
+              ~ GUNICORN_THREADS = "2" -> "4"
+              ~ GUNICORN_WORKERS = "2" -> "3"
+  # module.config_lb["lb01"].terraform_data.this must be replaced
+      ~ id               = "6c944e08-b1b8-ceb5-1a95-e03e22472065" -> (known after apply)
+              ~ NGINX_CACHE_ZONE          = "off" -> "jarion"
+  # module.config_lb["lb02"].terraform_data.this must be replaced
+      ~ id               = "72bf952c-7803-82ed-f3f9-90ba4c35a01a" -> (known after apply)
+              ~ NGINX_CACHE_ZONE          = "off" -> "jarion"
+Plan: 4 to add, 0 to change, 4 to destroy.
+      ~ perf_profile    = "baseline" -> "tuned"
+[2026-12-12 18:38:59] terraform apply (perf-tuned)
+Apply complete! Resources: 4 added, 0 changed, 4 destroyed.
+[2026-12-12 18:39:52] db01> sudo jarion-reset
+초기화 완료
+  행사 1: 남은 좌석 500/500
+  행사 2: 남은 좌석 200/200
+  행사 3: 남은 좌석 1000/1000
+[2026-12-12 18:39:53] db02> bash /tmp/jarion-remote/perf.sh tuned full
+
+######## read-ramp / tuned / -e PEAK=500 ########
+--- read-ramp-tuned-20261212-093955.txt ---
+checks.........................: 100.00% 106498 out of 106498
+dropped_iterations.............: 0       0/s
+errors.........................: 0.00%   0 out of 106498
+http_req_duration..............: avg=842.96µs min=135.17µs med=760.86µs max=500.69ms p(90)=1.08ms  p(95)=1.24ms 
+http_reqs......................: 106498  295.826117/s
+종료: 2026-12-12 09:45:56 (k6 종료 코드 0. 0 = 목표 달성, 99 = 목표 미달)
+--- 서버별 최고 CPU 사용률, 최근 7분 (2026-12-12 09:45:56) ---
+  app01: 25.6%
+  app02: 18.3%
+  db01: 14.4%
+  db02: 18.3%
+  lb01: 26.2%
+  lb02: 26.4%
+
+######## read-ramp / tuned-2000 / -e PEAK=2000 -e STEP=30s ########
+--- read-ramp-tuned-2000-20261212-094616.txt ---
+checks.........................: 100.00% 212997 out of 212997
+dropped_iterations.............: 0       0/s
+errors.........................: 0.00%   0 out of 212997
+http_req_duration..............: avg=528.73µs min=76.51µs  med=478.51µs max=45.76ms p(90)=664.33µs p(95)=795.11µs
+http_reqs......................: 212997  1183.309829/s
+종료: 2026-12-12 09:49:16 (k6 종료 코드 0. 0 = 목표 달성, 99 = 목표 미달)
+--- 서버별 최고 CPU 사용률, 최근 4분 (2026-12-12 09:49:16) ---
+  app01: 1.8%
+  app02: 1.8%
+  db01: 2.1%
+  db02: 20.8%
+  lb01: 2.3%
+  lb02: 9.6%
+
+######## read-ramp / tuned-4000 / -e PEAK=4000 -e STEP=20s ########
+--- read-ramp-tuned-4000-20261212-094936.txt ---
+checks.........................: 100.00% 283989 out of 283989
+dropped_iterations.............: 0       0/s
+errors.........................: 0.00%   0 out of 283989
+http_req_duration..............: avg=600.6µs  min=61.17µs med=430.56µs max=56.33ms p(90)=576.14µs p(95)=788.89µs
+http_reqs......................: 283989  2366.558279/s
+종료: 2026-12-12 09:51:36 (k6 종료 코드 0. 0 = 목표 달성, 99 = 목표 미달)
+--- 서버별 최고 CPU 사용률, 최근 3분 (2026-12-12 09:51:36) ---
+  app01: 1.8%
+  app02: 1.8%
+  db01: 1.9%
+  db02: 33.6%
+  lb01: 2.4%
+  lb02: 11.7%
+[2026-12-12 18:51:55] db01> sudo jarion-reset
+초기화 완료
+  행사 1: 남은 좌석 500/500
+  행사 2: 남은 좌석 200/200
+  행사 3: 남은 좌석 1000/1000
+[2026-12-12 18:51:56] db02> bash /tmp/jarion-remote/rush.sh tuned
+
+######## open-rush / tuned ########
+--- open-rush-tuned-20261212-095158.txt ---
+checks.........................: 100.00% 24609 out of 24609
+errors.........................: 0.00%   0 out of 24609
+http_req_duration..............: avg=1.87ms   min=160.3µs  med=824.15µs max=37.45ms p(90)=7.7ms   p(95)=8.13ms 
+{ name:read }................: avg=807.68µs min=160.3µs  med=795.91µs max=10.46ms p(90)=988.7µs p(95)=1.07ms 
+{ name:reserve }.............: avg=8.31ms   min=4.62ms   med=7.94ms   max=37.45ms p(90)=10.61ms p(95)=11.39ms
+http_reqs......................: 24609   307.572169/s
+reserved_ok....................: 500     6.249181/s
+reserved_sold_out..............: 3010    37.620067/s
+종료: 2026-12-12 09:53:18 (k6 종료 코드 0. 0 = 목표 달성, 99 = 목표 미달)
+--- 서버별 최고 CPU 사용률, 최근 2분 (2026-12-12 09:53:18) ---
+  app01: 7.4%
+  app02: 7.2%
+  db01: 15.0%
+  db02: 33.6%
+  lb01: 2.2%
+  lb02: 11.6%
+[2026-12-12 18:53:17] db01> sudo jarion-db-status
+역할            : primary (읽기·쓰기)
+연결된 standby  :
+  db02 192.168.50.32 state=streaming 지연바이트=0 replay_lag=00:00:00.003401
+행사별 좌석     :
+  행사 1: 정원 500, 남은 좌석 0, 예약 500
+  행사 2: 정원 200, 남은 좌석 200, 예약 0
+  행사 3: 정원 1000, 남은 좌석 1000, 예약 0
+[2026-12-12 18:53:18] lb01> sudo jarion-lb-stats 25
+Warning: Permanently added '[<PUBLIC_IP>]:2201' (ED25519) to the list of known hosts.
+최근 25분, 요청 0건
+[상태 코드]
+[캐시]
+캐시 대상 요청 없음
+[2026-12-12 18:53:19] lb02> sudo jarion-lb-stats 25
+Warning: Permanently added '[<PUBLIC_IP>]:2202' (ED25519) to the list of known hosts.
+최근 25분, 요청 839058건
+[상태 코드]
+  200: 834095
+  201: 500
+  409: 3010
+  500: 1453
+[캐시]
+  MISS: 4
+  UPDATING: 1861
+  STALE: 1365
+  HIT: 621353
+캐시 적중률: 100.0% (HIT+STALE+UPDATING / 캐시 대상 624583건)
+[2026-12-12 18:53:22] === stage 3 done. Log: C:\Users\hesti\OneDrive\바탕 화면\학번_이름_최종과제\evidence\logs\stage3-perf.txt ===

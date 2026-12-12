@@ -1,0 +1,44 @@
+시작: 2026-12-12 11:15:05
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: smoke.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+     ✓ 목록 200
+     ✓ 행사 3건
+     ✓ 단건 200
+     ✓ 예약 201
+     ✓ 중복 예약 409
+     ✓ 잘못된 ID 400
+     ✓ healthz 200
+
+   ✓ checks.........................: 100.00% 7 out of 7
+     data_received..................: 1.9 kB  41 kB/s
+     data_sent......................: 807 B   18 kB/s
+     http_req_blocked...............: avg=273.57µs min=3.15µs  med=5.92µs  max=1.61ms   p(90)=811.54µs p(95)=1.21ms 
+     http_req_connecting............: avg=226.11µs min=0s      med=0s      max=1.35ms   p(90)=678.34µs p(95)=1.01ms 
+     http_req_duration..............: avg=7.14ms   min=1.31ms  med=7.08ms  max=14.13ms  p(90)=11.9ms   p(95)=13.01ms
+       { expected_response:true }...: avg=7.17ms   min=1.31ms  med=6.62ms  max=14.13ms  p(90)=12.79ms  p(95)=13.46ms
+     http_req_failed................: 33.33%  2 out of 6
+     http_req_receiving.............: avg=75.88µs  min=38.33µs med=74.73µs max=119.13µs p(90)=106.06µs p(95)=112.6µs
+     http_req_sending...............: avg=37.98µs  min=9µs     med=31.43µs max=94.27µs  p(90)=71.88µs  p(95)=83.07µs
+     http_req_tls_handshaking.......: avg=0s       min=0s      med=0s      max=0s       p(90)=0s       p(95)=0s     
+     http_req_waiting...............: avg=7.03ms   min=1.16ms  med=7.01ms  max=13.96ms  p(90)=11.76ms  p(95)=12.86ms
+     http_reqs......................: 6       130.323486/s
+     iteration_duration.............: avg=45.93ms  min=45.93ms med=45.93ms max=45.93ms  p(90)=45.93ms  p(95)=45.93ms
+     iterations.....................: 1       21.720581/s
+
+
+running (00m00.0s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m00.0s/10m0s  1/1 shared iters
+종료: 2026-12-12 11:15:05 (k6 종료 코드 0. 0 = 목표 달성, 99 = 목표 미달)
