@@ -1,0 +1,10 @@
+# gitleaks 설정. 기본 규칙에 더해 S4 시나리오의 더미 시크릿 형식도 잡는다.
+title = "jarion gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "jarion-dummy-secret"
+description = "S4 시나리오용 더미 시크릿 (실제 키가 아니지만 제출물에 남기지 않는다)"
+regex = '''DUMMY-NOT-A-REAL-KEY-[0-9a-f]{32}'''
